@@ -21,6 +21,7 @@ open letter and public-audit campaign are work products on top.
  | `pages/toll-shadow-apps.html` | Shadow Toll — 'The FASTag Bypass' (v2.1 report PDF) + open plaza-registry datasets |
 | `pages/breaches.html` | Ransomware breach verification index (BoB / Triple X, Dodo / DireWolf) |
 | `pages/bob-breach.html` | Bank of Baroda breach verification gateway (links to bobbreach.cashlessconsumer.in) |
+| `pages/netc-shadowcloud.html` | NETC / FASTag "China hacked the toll system" claim (Dec 2026) — Apiiro GitDoor/ShadowCloud sentence is real, the breach is not shown; harm bounded by depth and radius, phishing guidance, accountability gap |
 | `pages/cert-in-dotenv.html` | CERT-In responsible disclosures — `.env` files on `.bank.in` |
 | `pages/sharepoint-structural-gaps.html` | "SharePoint, Structurally Quiet" — on-prem SharePoint's exfiltration gap as design property (pattern-level, no incident referenced) |
 | `pages/emudhra.html` | eMudhra CA compromise — eight intermediate certificates with guessable private keys (Oct 2026); gateway to the full consumer investigation + statement + open letter |

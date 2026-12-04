@@ -226,6 +226,10 @@ section.block.alt { background: rgba(15,22,16,0.5); border-top: 1px solid var(--
 .page-hero .crumb a:hover { color: var(--accent); }
 .page-hero h1 { margin: 0 0 10px; }
 .page-hero .lede { color: var(--muted); max-width: 780px; font-size: 1.06rem; }
+.page-hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.prose blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 3px solid var(--line-strong); background: var(--bg1); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--muted); }
+.prose blockquote p { margin: 0; }
+.prose blockquote strong { color: var(--fg-strong); }
 
 .prose { max-width: 860px; }
 .prose p { margin: 0 0 18px; }

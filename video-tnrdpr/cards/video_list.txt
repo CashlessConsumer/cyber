@@ -1,0 +1,7 @@
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg1.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg2.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg3.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg4.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg5.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg6.mp4'
+file '/home/workspace/Projects/cyber/video-tnrdpr/cards/vseg7.mp4'
