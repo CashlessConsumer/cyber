@@ -28,7 +28,7 @@ declare which side they belong on.
 | `cert-in-env` | Responsibly-disclosed `.env`/actuator/phpinfo/log exposures on `.bank.in` | evidence distilled from bank-in-research scan + CERT-In timeline |
 | `emudhra-ca` | eMudhra CA key-compromise consumer record: gateway page + full investigation site (`pages/emudhra/`) | master note in `Kaarana/notes/`, voice-gated per `Skills/cc-comms-voice`; sources + build in workspace `Projects/cyber/pages/emudhra/` |
 | `cbi-sfms` | Central Bank of India SFMS/RTGS incident (Oct 2026) verification + explainer | claim review `CyberOpsec/reviews/2026-10-25-cbi-sfms-rtgs-heist-claim-review.md`; bench rows incident `cbisfms2026` in `Projects/breach-bench/bench.duckdb`; article snapshots hashed in bench `snapshots` |
-| `netc-shadowcloud` | NETC/FASTag named in Apiiro's GitDoor/Operation ShadowCloud report (Dec 2026) — claim ledger E1–E10, plaza-server architecture, harm scenarios S0–S6 | claim review `CyberOpsec/reviews/2026-12-04-netc-shadowcloud-claim-review.md`; no live probe of NPCI/IHMCL/NHAI |
+| `netc-shadowcloud` | Operation ShadowCloud / GitDoor — India entry is one plaza server's config files; intrusion method, NETC edge architecture, three-lock payment path (NPCI 2022 statement), harm S1–S8, ledger E1–E10 | claim review `CyberOpsec/reviews/2026-12-04-netc-shadowcloud-claim-review.md`; no live probe of NPCI/IHMCL/NHAI |
 
 A **reporter plane** (about + methodology + disclosure policy) is a shared
 context referenced by all pages.

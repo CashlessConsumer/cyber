@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A toll booth's configs are not the toll system — NETC / FASTag “hacked” claim, checked | CashlessConsumer</title>
-<meta name="description" content="A 3 Dec 2026 tweet says India’s NETC/FASTag system was named among the targets of a China-linked espionage campaign. The sentence is real. Apiiro’s own report also says the machine was unattributed, that commands show what was ordered and not what arrived, and that the asset was one toll-plaza server — not NPCI’s mapper or switch.">
+<title>A toll plaza in the command log — Operation ShadowCloud and India’s NETC asset | CashlessConsumer</title>
+<meta name="description" content="Inside Operation ShadowCloud’s 80,409 decoded commands there is one Indian asset: the configuration files of a toll-plaza server in the NETC chain. What the intrusion did, what that box holds, the liability rules behind it, and the eight ways a road user could — or could not — be hurt.">
 <meta name="theme-color" content="#0a0e0a">
 <link rel="canonical" href="https://cyber.cashlessconsumer.in/pages/netc-shadowcloud.html">
 <link rel="stylesheet" href="../css/style.css">
@@ -13,8 +13,8 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="CashlessConsumer">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A toll booth’s configs are not the toll system — NETC / FASTag “hacked” claim, checked">
-<meta property="og:description" content="The sentence the tweet screenshots is real. The framing around it is not. One asset, one unattributed machine, orders rather than receipts — and zero Indian confirmation.">
+<meta property="og:title" content="A toll plaza in the command log — Operation ShadowCloud and India’s NETC asset">
+<meta property="og:description" content="One asset in a two-year command log: a toll-plaza server’s configuration files. How GitDoor works, where the plaza sits in the NETC chain, what it holds, and the harm scenarios that survive contact with the specification.">
 <meta property="og:url" content="https://cyber.cashlessconsumer.in/pages/netc-shadowcloud.html">
 <meta property="og:image" content="https://cyber.cashlessconsumer.in/images/og.png">
 <meta property="og:image:width" content="1200">
@@ -81,23 +81,24 @@
 <main id="main">
   <section class="page-hero toll">
     <div class="inner">
-      <div class="crumb"><a href="../index.html">cyber</a> / NETC · FASTag</div>
-      <span class="kicker">🛣️ Claim verification · 3–4 Dec 2026</span>
-      <h1>A toll booth’s configs are not the toll system</h1>
+      <div class="crumb"><a href="../index.html">cyber</a> / Operation ShadowCloud · India</div>
+      <span class="kicker">🛣️ Intrusion analysis · 4 December 2026</span>
+      <h1>A toll plaza in the command log</h1>
       <p class="lede">
-        On <strong>3 December 2026</strong> a post on X said “India’s National Electronic Toll
-        Collection (NETC) system has been named among the targets of a China-linked espionage
-        operation”, calling NETC “the backbone of the FASTag system”. The sentence it screenshots
-        <strong>is real</strong>. Everything the sentence is being made to mean is not. Apiiro’s
-        own report — the tweet’s only source — says the named asset was <strong>one toll-plaza
-        server</strong>, that the machine holding its files <strong>could not be attributed</strong>
-        to anything in India, and that the captured commands are <strong>orders, not
-        receipts</strong>. We read the primary source line by line and ran the harm scenarios.
+        For two years a Chinese-speaking team ran its implants through <strong>public GitHub
+        repositories</strong>, and every order it sent stayed in the commit history. In
+        <strong>80,409 decoded orders</strong> against 23 countries, one Indian asset appears: the
+        <strong>configuration files of a toll-plaza server</strong> in the national electronic toll
+        collection system. This page is about that machine — where it sits in the NETC chain, what
+        it holds, how the operators worked, and what would have to be true for a road user to lose
+        money.
       </p>
       <div class="cta-row">
-        <a class="cta ghost" href="#ledger">Evidence ledger ↓</a>
+        <a class="cta ghost" href="#intrusion">The intrusion ↓</a>
+        <a class="cta ghost" href="#architecture">What the box is ↓</a>
+        <a class="cta ghost" href="#locks">The three locks ↓</a>
         <a class="cta ghost" href="#harms">Harm by scenario ↓</a>
-        <a class="cta ghost" href="#protect">If you hold a FASTag ↓</a>
+        <a class="cta ghost" href="#protect">If you use FASTag ↓</a>
       </div>
     </div>
   </section>
@@ -105,15 +106,16 @@
   <section class="block">
     <div class="inner">
       <div class="callout">
-        <p><strong>What is confirmed:</strong> Apiiro’s 2 December post says operators
-        <span class="mono">“ordered the configs of a toll-plaza server in India’s national
-        electronic toll collection system”</span>, and counts India among 23 victim countries.</p>
-        <p><strong>What is not:</strong> that any file left the machine, that the machine was a
-        NETC system of record, that NPCI’s mapper or switch was touched, or that any Indian
-        authority knows or has said anything.</p>
-        <p><strong>What to say instead:</strong> “Operators asked an unattributable machine for an
-        Indian toll-plaza server’s configuration files; the research does not show the files were
-        taken.” Not “FASTag hacked”. Not “NPCI breached”.</p>
+        <p><strong>Established:</strong> an operator team ordered the configuration files of a
+        toll-plaza server inside India's NETC system; the campaign is two years old, ran through
+        public GitHub repositories, and <em>kept running after Kaspersky exposed it on 17 November
+        2026</em>.</p>
+        <p><strong>Not established:</strong> that the files were delivered (the researchers report
+        orders, not arrivals), that the machine belonged to NETC or any named Indian entity
+        (Apiiro could not attribute its owner), or that a tag, a balance or a toll transaction was
+        touched.</p>
+        <p><strong>Consumer position:</strong> no evidence of loss. The live risk to a road user is
+        toll-dues phishing that this story feeds, not a deduction caused by this intrusion.</p>
       </div>
     </div>
   </section>
@@ -121,241 +123,524 @@
   <section class="block">
     <div class="inner">
       <div class="stats">
-        <div class="stat-card"><div class="num">1</div><div class="label">sentence in the source about India — one asset, one folder set</div></div>
-        <div class="stat-card"><div class="num">7 of 23</div><div class="label">victim countries where the machine’s owner is not shown, India among them</div></div>
-        <div class="stat-card"><div class="num">0</div><div class="label">CERT-In advisories, NPCI/IHMCL/NHAI statements or Indian media reports naming the incident, as of 4 Dec</div></div>
-        <div class="stat-card"><div class="num">≈11,600</div><div class="label">average NETC transactions per plaza per day, Oct 2026 — the scale bound, not a victim count</div></div>
+        <div class="stat-card"><div class="num">80,409</div><div class="label">decoded operator commands, November 2024 to November 2026</div></div>
+        <div class="stat-card"><div class="num">2,902</div><div class="label">distinct files the operators asked victims for</div></div>
+        <div class="stat-card"><div class="num">92</div><div class="label">C2 repositories connected to victim machines (104 found in all)</div></div>
+        <div class="stat-card"><div class="num">347 / 494</div><div class="label">uploaded Windows programs with no VirusTotal record on 18 Nov</div></div>
+        <div class="stat-card"><div class="num">23</div><div class="label">countries with a named organisation in the log</div></div>
+        <div class="stat-card"><div class="num">1</div><div class="label">Indian asset: one plaza server's configuration set</div></div>
       </div>
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block alt" id="intrusion">
     <div class="inner prose">
-      <h2>The claim, and the four qualifiers sitting around it</h2>
-      <p>The post is the only notable Indian amplification of the India detail — roughly
-      <strong>1,300 views</strong> when we checked, tagged at @NPCI_NPCI, @NHAI_Official,
-      @IndianCERT, @FASTag_NETC and @fastagofficial. Its two screenshots come from Apiiro’s blog
-      <em>“GitDoor: Chinese espionage commands decoded from GitHub”</em>, published
-      <strong>2 December 2026</strong>. One image highlights the India sentence; the other shows a
-      GitHub commit page used as the decoding example. It also files the campaign under
-      “Operation ShadowCloud (or Bronze Sandcastle)”, which is a conflation: ShadowCloud is
-      Kaspersky’s campaign name, Bronze Sandcastle is Sophos’s label for an overlapping cluster.</p>
-      <p>The sentence itself:</p>
-      <blockquote>
-        <p>“Elsewhere they ordered the configs of a toll-plaza server in India’s national
-        electronic toll collection system, password hives from Mexico’s economy ministry, an
-        embassy cable on crude refining from a Caribbean energy ministry and three years of a
-        Laotian bank’s outgoing SWIFT records.”</p>
-      </blockquote>
-      <p>And the qualifiers, from the same post, all of which the tweet drops:</p>
-      <ul>
-        <li><strong>Owner unattributed.</strong> “For the other 7 (among them India and Thailand)
-        the commands show the organization’s internal files on a machine whose owner is not shown,
-        such as a contractor’s computer or a shared backup server.”</li>
-        <li><strong>Orders, not arrivals.</strong> “A command is not proof that anything
-        happened… this post reports what they ordered, not what arrived.”</li>
-        <li><strong>Private repositories.</strong> “Results went to private repositories we did not
-        open.”</li>
-        <li><strong>What the asset is.</strong> A <em>toll-plaza server</em> — edge infrastructure
-        at a concessionaire’s plaza — not the NETC mapper or switch at NPCI.</li>
+      <h2>The intrusion</h2>
+      <p>Kaspersky named the campaign <strong>Operation ShadowCloud</strong> on 17 November 2026 and
+      published its implants: a backdoor that takes commands through public GitHub repositories
+      (<em>GitDoor</em>), a sibling that uses Microsoft SharePoint and Graph (<em>GraphDoor</em>),
+      and a plug-in suite delivered over Ably. Initial access in the one case it described in full
+      came from an abused <strong>MeshCentral/MeshAgent</strong> remote-management agent — a
+      legitimate tool, repurposed — hard-coded to a server at
+      <span class="mono">wss://27.102.66[.]162:443/agent.ashx</span>. From there the operators
+      dropped a signed binary, a loader DLL and an encrypted <span class="mono">config.ini</span>
+      that unpacks the backdoor in memory. The loaders hide behind ordinary Windows executables —
+      <span class="mono">start.exe</span>, <span class="mono">javaw.exe</span>,
+      <span class="mono">pythonw.exe</span>, the Sysinternals screen magnifier — side-loading
+      <span class="mono">SbieDll.dll</span>, <span class="mono">jli.dll</span>,
+      <span class="mono">python39.dll</span>, <span class="mono">WINMM.dll</span> or
+      <span class="mono">libcef.dll</span>.<sup class="fn"><a href="#r2">[2]</a></sup></p>
+      <p>Apiiro then did what the vendors could not: because a Git repository keeps deleted files,
+      it <strong>recovered and decoded the operators' own orders</strong> — the file deleted hours
+      after each command was still in the history. That is what turns a malware report into a task
+      log, with dates, victim file paths and minutes.</p>
+      <ul class="timeline">
+        <li class="done"><div class="t-date">Nov 2024</div><div class="t-title">First decoded command in the log</div><div class="t-desc">Commands run to November 2026 — two years of operations, with a monthly volume that climbs through 2026.</div></li>
+        <li class="done"><div class="t-date">17 Nov 2026 · 08:00 UTC</div><div class="t-title">Kaspersky publishes Operation ShadowCloud</div><div class="t-desc">Nine operator accounts named; 17,385 commands queued in its seven repositories, 17,382 of them later deleted.</div></li>
+        <li class="done"><div class="t-date">17 Nov · 07:45–08:23 UTC</div><div class="t-title">They keep working through the disclosure</div><div class="t-desc">A rebuilt kernel exploit for CVE-2026-42980 is uploaded 15 minutes <em>before</em> the report; a new command goes to a KMT machine 23 minutes after it. 239 commands that day, 188 to that one machine; a Group Policy task pushed to 16 machines.</div></li>
+        <li class="done"><div class="t-date">18 Nov</div><div class="t-title">Second Group Policy, no host filter</div><div class="t-desc">454 more commands across 12 repositories by 09:45 UTC; a rootkit controller tested on one of their own machines.</div></li>
+        <li class="done"><div class="t-date">19 Nov</div><div class="t-title">Disclosure round begins</div><div class="t-desc">Apiiro reports 104 repositories to GitHub and signed drivers to Microsoft, and notifies the national CERTs of 17 countries plus CISA and the FBI. That is the channel through which any Indian notice would have arrived.</div></li>
+        <li class="done"><div class="t-date">23 Nov</div><div class="t-title">Last day in the log</div><div class="t-desc">236 commands to victim machines; a new session on a machine holding a party's website and payment folders.</div></li>
+        <li class="done"><div class="t-date">25 Nov</div><div class="t-title">All 104 repositories removed by GitHub</div><div class="t-desc">The channel closes. The history that remains is what the researchers had already copied.</div></li>
+        <li><div class="t-date">2 Dec</div><div class="t-title">Apiiro publishes the decoded commands</div><div class="t-desc">Case-specific indicators withheld and sent only to national CERTs; the India entry appears in a round-up paragraph of other countries' victims.</div></li>
       </ul>
-      <p>Put together: the operators listed files on a machine nobody can place, asked for one
-      plaza’s configuration set, and the researchers cannot show the files were sent. That is a
-      real finding about Chinese espionage reach. It is not a finding about India’s toll system
-      being compromised, and no consumer’s money moved because of it.</p>
+      <p>What the log shows about intent is consistent across victims: this is an <strong>intelligence
+      operation, not a fraud operation</strong>. They ordered mailboxes, contact lists, planning
+      documents, password hives, certificate keys, network diagrams, VPN configurations, domain
+      controller databases and backup archives. They built specialist tools for exactly that —
+      28 versions of an Exchange key stealer in two days, a Signal Desktop decryptor, a plug-in
+      that pulls data from 11 messaging apps, a WhatsApp toolchain that runs inside a logged-in
+      session. Where they met a bank, they took <strong>three years of outgoing SWIFT records</strong>;
+      where they met a toll system, they took <strong>configuration</strong>.</p><sup class="fn"><a href="#r1">[1]</a><a href="#r2">[2]</a></sup>
     </div>
   </section>
 
-  <section class="block" id="ledger">
+  <section class="block" id="india">
     <div class="inner prose">
-      <h2>Evidence ledger</h2>
-      <p>Each row is a claim we can point at. Status vocabulary is fixed:
-      <span class="pill on">confirmed</span> means we watched it happen in a primary source;
-      <span class="pill warn">inferred</span> means it follows from documented architecture;
-      <span class="pill">not tested</span> means nobody has produced the evidence either way —
-      which includes “no denial exists”.</p>
-      <div class="table-wrap" role="region" aria-label="Evidence ledger" tabindex="0">
+      <h2>The India entry</h2>
+      <blockquote>
+        <p>“Elsewhere they ordered the configs of a toll-plaza server in India's national electronic
+        toll collection system, password hives from Mexico's economy ministry, an embassy cable on
+        crude refining from a Caribbean energy ministry and three years of a Laotian bank's
+        outgoing SWIFT records.”</p>
+      </blockquote>
+      <p>That is the whole of it — one clause in a list. Four things about the clause decide how
+      much weight it carries.</p>
+      <ul>
+        <li><strong>One asset, named by function.</strong> A <em>toll-plaza server</em>: the box in
+        a plaza's control room, not NPCI's mapper or switch, not a bank's acquiring host, not the
+        tag inventory. Nothing in the entry suggests the operators reached beyond it.</li>
+        <li><strong>The owner is unknown.</strong> India is one of <strong>seven of the 23
+        countries</strong> where, in Apiiro's words, the commands show “the organization's internal
+        files on a machine whose owner is not shown, such as a contractor's computer or a shared
+        backup server.” The other sixteen had the organisation's domain, cloud tenant or account on
+        the machine itself. So the evidence is <em>files</em>, not a host identity — the
+        difference between a plaza's own server, a systems-integrator's laptop and a backup appliance
+        is unresolved.</li>
+        <li><strong>Orders, not arrivals.</strong> A <span class="mono">downloadFile</span> command
+        names a file the operator saw in a directory listing the implant returned. Whatever came
+        back went to a private repository the researchers did not open. “This post reports what they
+        ordered, not what arrived.”</li>
+        <li><strong>No Indian confirmation, of any kind.</strong> No CERT-In advisory, no
+        NPCI/IHMCL/NHAI statement, no concessionaire or vendor disclosure. Silence is not a denial,
+        and it is not evidence: the disclosure route was CERT-to-CERT, and those notices are not
+        public.</li>
+      </ul>
+      <p>How the researchers knew the machine was Indian is also not published: the country label
+      attaches to the organisation whose files were listed, and the raw paths are withheld. Treat
+      “India's NETC system” as <strong>the source's characterisation of an asset it saw files
+      for</strong>, which is a narrower thing than a named victim.</p>
+      <p>Nor is the entry dated. The log spans November 2024 to November 2026; Apiiro withheld
+      case-level detail, so there is no way to say when—or whether before publication—the Indian
+      plaza was touched, which is one reason a CERT-to-CERT notice rather than a public advisory is
+      the plausible disclosure route.</p>
+      <p>Nor does the log say which of the six regional teams handled it; India appears in no
+      vendor's named-victim list. What the surrounding commands do show is that configuration
+      collection was routine work, not a one-off: the same operators took industrial control
+      configs from a Taiwan contractor, smart-meter documentation from a water utility, and
+      network diagrams wherever they landed. A plaza config is that kind of artifact.</p>
+      <p><strong>Where India sits in the campaign.</strong> The 104 repositories were run as six
+      regional teams, one of them covering <em>South and Central Asia</em>. Sophos, working a
+      fragment of the same operation independently, places victims in Afghanistan as well as the
+      Philippines, Taiwan and Namibia between August 2025 and August 2026. India is therefore not a
+      stray entry in a global list: it is inside a region where the same tooling was already
+      collecting from a neighbouring government, during the same window.</p><sup class="fn"><a href="#r3">[3]</a></sup>
+    </div>
+  </section>
+
+  <section class="block alt" id="channel">
+    <div class="inner prose">
+      <h2>How the channel works</h2>
+      <p>GitDoor is a backdoor whose command channel is a public repository. Each infected machine
+      polls its repository for a file named for its session —
+      <span class="mono">main.&lt;code&gt;.&lt;4 chars&gt;.js</span>, or the older
+      <span class="mono">main.&lt;code&gt;.js</span>, sometimes ending
+      <span class="mono">.kmap</span>, <span class="mono">.pmap</span>,
+      <span class="mono">.apmap</span>, <span class="mono">.swp</span> or
+      <span class="mono">.tmp</span>. The operator commits that file; the implant reads it, runs
+      what is inside, and the file is deleted later — usually hours afterwards, in bulk sweeps
+      covering several victims at once. Git remembers.</p>
+      <div class="table-wrap" role="region" aria-label="GitDoor command verbs" tabindex="0">
       <table>
-        <thead><tr><th scope="col">#</th><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+        <thead><tr><th scope="col">Verb</th><th scope="col">What it does</th><th scope="col">Why it matters at a plaza</th></tr></thead>
         <tbody>
-          <tr><td>E1</td><td>Apiiro’s post contains the India / NETC sentence as screenshotted</td><td>Apiiro, 2 Dec 2026</td><td><span class="pill on">confirmed</span></td></tr>
-          <tr><td>E2</td><td>India is counted among 23 victim countries</td><td>Apiiro; secondary summaries</td><td><span class="pill on">confirmed</span> (as their count)</td></tr>
-          <tr><td>E3</td><td>The named asset is a toll-plaza server, not NPCI’s mapper or switch</td><td>Apiiro wording</td><td><span class="pill on">confirmed</span></td></tr>
-          <tr><td>E4</td><td>The machine holding the files was attributed to NETC</td><td>Apiiro: India is one of seven countries where “the owner is not shown”</td><td><span class="pill">not tested</span> — explicitly unattributed</td></tr>
-          <tr><td>E5</td><td>Files were exfiltrated</td><td>Apiiro: “what they ordered, not what arrived”</td><td><span class="pill">not tested</span></td></tr>
-          <tr><td>E6</td><td>Independent corroboration of the India element</td><td>Kaspersky names a Taiwanese victim environment; Sophos lists Philippines, Taiwan, Afghanistan, Namibia; no other researcher has decoded the commands</td><td><span class="pill">not tested</span> — single-source</td></tr>
-          <tr><td>E7</td><td>Indian official response</td><td>No CERT-In advisory, NPCI/IHMCL/NHAI statement or media report found, 3–4 Dec</td><td><span class="pill">not tested</span> — silence proves nothing either way</td></tr>
-          <tr><td>E8</td><td>“ShadowCloud” and “Bronze Sandcastle” are the same operation</td><td>Kaspersky vs Sophos naming</td><td><span class="pill warn">inferred</span> — overlapping clusters, not aliases</td></tr>
-          <tr><td>E9</td><td>Indicators still visible on GitHub</td><td>Named account and repo return 404; no Wayback captures; commit search by author e-mail returns nothing</td><td><span class="pill on">confirmed</span> removed — consistent, not proof</td></tr>
-          <tr><td>E10</td><td>Campaign kept operating after Kaspersky’s 17 Nov report</td><td>Apiiro command log: new sessions 18–23 Nov, Group Policy tasks</td><td><span class="pill warn">inferred</span> — single-source decode</td></tr>
+          <tr><td class="mono">scanDir</td><td>Lists a folder on the victim</td><td>Maps the TMS install: config folders, logs, export directories, database files</td></tr>
+          <tr><td class="mono">downloadFile</td><td>Sends a named file back through the private upload repository</td><td>This is the verb behind “ordered the configs”. It names a file the operator already saw in a listing</td></tr>
+          <tr><td class="mono">uploadFile</td><td>Drops a tool on the machine</td><td>Loaders, proxies, credential tools, and the drivers used to hide them</td></tr>
+          <tr><td class="mono">shell</td><td>Runs a command line</td><td>Service control, account creation, archive utilities, log wipes</td></tr>
+          <tr><td class="mono">load</td><td>Injects further code into memory</td><td>Leaves no file behind; the toolset is modular and swapped per task</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="small muted">Method note: Apiiro’s page blocks plain fetches, so it was read through a
-      text reader; Kaspersky part 1 and Sophos’s Bronze Sandcastle post were pulled and searched for
-      India / NETC / FASTag with no hits; GitHub and GH Archive checks were run on 4 Dec. Absence in
-      GH Archive is weak evidence — several sampled hours that week contain no push events at all.</p>
+      <p>The command file is base64, XORed with its own file name, wrapped around an AES-256 blob
+      whose key sits in the same file. Inside is JSON: a verb and its arguments. <strong>Nothing is
+      signed</strong> — the researchers confirmed it offline by writing their own command file with
+      a fresh key and decoding it exactly as the implant would. Authorship comes from somewhere
+      else: GitHub's push records log the token that wrote the commit, whatever the commit's author
+      name claims (the operators' commits all claim <span class="mono">INSOMNIA
+      &lt;INSOMNIA@github.com&gt;</span>, message <span class="mono">commit from INSOMNIA</span>).</p>
+      <p>They ran this as six regional teams — Taiwan; the Philippines; Vietnam and Southeast Asia;
+      Zambia and Uganda; South and Central Asia; Latin America and Italy — with separate accounts,
+      relays and implant builds but byte-identical payloads. Their framework is called
+      <span class="mono">medusa</span> and files each victim under its IP and hostname, which is how
+      a stolen configuration set becomes an entry in a target list rather than a loose file.<sup class="fn"><a href="#r3">[3]</a></sup></p>
+      <p>Attribution is an assessment, not a proof: 85% of commands fall between 08:00 and 19:00
+      Beijing time with a lunch break, Saturdays run at roughly one command for every seven or eight
+      on a weekday, and the calendar follows mainland China's holidays down to the make-up
+      Saturdays. Simplified Chinese folder names leak into the tool paths. Kaspersky stops short of
+      naming a group but found implants of two Chinese-speaking clusters, FamousSparrow and
+      CopperTurtle, staged in the same folders within a day of GitDoor's.</p>
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block" id="architecture">
     <div class="inner prose">
-      <h2>What a “toll-plaza server” is, and what its configs are worth</h2>
-      <p>NETC is a four-party flow. The lane reader and the <strong>plaza server</strong> — a
-      store-and-forward box running Toll Management System software in a concessionaire’s plaza —
-      pass the tag read to the <strong>acquirer host</strong> (IHMCL acquires for national-highway
-      plazas; banks acquire elsewhere). The acquirer asks NPCI’s <strong>NETC mapper</strong> for
-      tag status and vehicle class, and the <strong>NETC switch</strong> routes the debit to the
-      <strong>issuer bank</strong>, which decides whether to pay. Balances, tag-to-bank mappings and
-      blacklists live at the issuer and the mapper. None of that is in a plaza config file.</p>
-      <p>What plaza configuration plausibly holds is a map of the edge to the centre: acquirer
-      endpoints and IP allow-lists, plaza and lane IDs, fare-rule and TMS settings, and references
-      to certificates or HSMs. NPCI has publicly described the acquirer–plaza link as IP/URL
-      whitelisted and the plaza server room as HSM-secured. That makes a config set
-      <strong>intelligence for a follow-on intrusion</strong> — which host to talk to, which ID to
-      present — not a consumer-data trove. <em>This is inferred from how NETC is documented;
-      Apiiro published no India filename and no India-specific indicator, saying case indicators
-      went only to national CERTs.</em></p>
-      <p class="small muted">Configs are a map to the door, not the key to the vault. The consumer’s
-      balance is protected by a different component than the one the research says was enumerated.</p>
+      <h2>What the box is, in the NETC chain</h2>
+      <p>NETC is a four-party flow with an edge layer bolted on the front. IHMCL's procedural
+      guidelines describe it plainly: the plaza operator deploys a <strong>plaza server</strong> to
+      process lane transactions. It collects from the RFID reader, the automatic vehicle classifier,
+      the weigh-in-motion pad and the cameras — directly or through lane controllers — builds the
+      transaction and sends it to the <strong>acquirer host</strong>, which is a bank's (or IHMCL's)
+      system. The acquirer asks NPCI's <strong>NETC mapper</strong> for tag status and vehicle class,
+      calculates the fare, and presents the transaction to the <strong>NETC switch</strong>, which
+      routes the debit to the <strong>issuer bank</strong> that holds the tag's balance.</p>
+      <div class="flow" aria-hidden="true">
+        <div class="node"><b>Lane</b><span>Reader, AVC, WIM, camera; lane controller authenticates the tag signature</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Plaza server</b><span>Edge box: transactions, exception list, fare rules, TMS database</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Acquirer host</b><span>Bank/IHCML: fare calculation, dispute handling, images for a year</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>NETC mapper + switch</b><span>NPCI: tag status, vehicle class, routing and settlement</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Issuer</b><span>Bank: balance, blacklist, chargebacks</span></div>
+      </div>
+      <p class="small muted">Flow drawn from IHMCL's NETC Procedural Guidelines v2.1 (§3.1) and the
+      NETC ICD. It is a schematic, not a network diagram: real plazas differ by concessionaire,
+      vendor and connectivity.</p><sup class="fn"><a href="#r4">[4]</a><a href="#r5">[5]</a></sup>
+      <p>Three properties of that design matter for reading the intrusion.</p>
+      <ul>
+        <li><strong>The plaza is the edge, and the edges are many.</strong> Around
+        <strong>1,200</strong> fee plazas on national highways and expressways, run by NHAI or by
+        concessionaires; toll agencies collected about <strong>₹28,823 crore</strong> in FY 2024-25,<sup class="fn"><a href="#r7">[7]</a></sup>
+        of which <strong>₹26,149 crore</strong> was remitted to NHAI. Each plaza is a Windows or
+        Linux server with a database, a TMS application and a link to one acquiring bank. IHMCL is
+        also moving the lane itself barrier-less — 200 plazas by FY27 — which moves more of the
+        decision into these edge systems, not less.<sup class="fn"><a href="#r9">[9]</a></sup></li>
+        <li><strong>The link to the acquirer is the valuable part.</strong> The acquirer host holds
+        fare rules, the exception list, the settlement trail and a year of vehicle images; the plaza
+        server talks to it continuously. The guidelines push the exception list from acquirer to
+        plaza server and on to lane controllers in intervals set by IHMCL/NHAI — minutes, not hours
+        — and allow an SFTP path as an alternative. A configuration set for a plaza describes that
+        conversation: which host, which port, which identifiers, which credentials or certificates.</li>
+        <li><strong>Authorisation is upstream.</strong> The plaza decides whether to let a vehicle
+        through; the mapper and issuer decide whether money moves. Lane controllers validate the
+        tag's static data (a hash over tag ID and TID, signed by the issuing bank) and, if the link
+        drops, keep operating offline against a cached exception list. The fare is computed at the
+        acquirer on the mapper's vehicle class. None of the balances, mappings or blacklists live in
+        a plaza config file.</li>
+      </ul>
+      <p>The operational clock is equally explicit: transactions should reach the NETC switch within
+      <strong>15 minutes</strong>; up to <strong>3 days</strong> they are accepted with liability
+      shifted to the plaza or acquirer if the balance has gone; after that the switch declines.
+      Issuers can charge back after a cooling period (currently 15 days), and if a tag was on the
+      exception list and the plaza had not refreshed within 20 minutes, the plaza carries the loss.
+      Where ETC infrastructure simply fails, the 2018 gazette rule requires a
+      <strong>zero-transaction receipt</strong> and free passage.<sup class="fn"><a href="#r4">[4]</a><a href="#r13">[13]</a></sup></p>
+      <p>One direction of travel bears on all of this. IHMCL is converting plazas to
+      <strong>barrier-less (MLFF) tolling</strong> — 200 plazas by FY27 — where a gantry reads the
+      tag and the camera and charges without a lane stop.<sup class="fn"><a href="#r9">[9]</a></sup>
+      Fewer staffed lanes and no barrier means more of the decision sits in the server and the
+      classification logic, and less in a human at the boom. The edge box in this story is exactly
+      that component.</p>
+    </div>
+  </section>
+
+  <section class="block" id="locks">
+    <div class="inner prose">
+      <h2>From a config file to a payment: three locks</h2>
+      <p>If the file is only a map, what does it open? The operator's own public description of the
+      chain names three locks between a plaza and money. They are the right frame for this
+      intrusion, because the first one is a lock that a compromised plaza server sits behind.</p>
+      <blockquote>
+        <p>“The infrastructure deployed between SI system/Concessionaire and Banks are secured by
+        whitelisting only permitted IP Addresses and URLs. The hardware installed at the Toll Plaza
+        data centre/server room is cryptographically secured through Hardware Security Module
+        (HSM).”<sup class="fn"><a href="#r10">[10]</a></sup></p>
+        <p class="small muted">— NPCI, clarifying viral FASTag videos, June 2022</p>
+      </blockquote>
+      <ul>
+        <li><strong>Lock one, the address.</strong> A transaction has to arrive from an IP the
+        acquirer already trusts, over a permitted URL. A configuration set is the description of
+        exactly that trust: which host, which port, which endpoint the plaza calls. It does not
+        create the trust, but it tells an operator where the door is and what the door expects.</li>
+        <li><strong>Lock two, the signature.</strong> The hardware in the plaza's own server room is
+        bound to an HSM. Lane controllers validate a tag's static data against the issuing bank's
+        signature, and the acquirer signs what it presents onward. A config may name a certificate
+        path or a token binding; the key does not sit in the config file.</li>
+        <li><strong>Lock three, the rail.</strong> Acquirer to NPCI runs over NPCHNET with
+        whitelisted addresses at both ends and encrypted API calls. The plaza is not a member of
+        that network — its acquirer is.</li>
+      </ul>
+      <p>This is why the narrow reading is the honest one. The asset named in the log is the
+      least-guarded element of a chain whose money-moving parts are pinned to addresses, keys and a
+      private network. It is also why the intrusion, not the file, is the finding: whitelisting
+      authenticates a machine, not the person driving it. If the machine that was compromised
+      <em>is</em> the plaza server, the operator is already inside lock one. What it meets next
+      depends on where the key material lives and on whether the acquirer's side checks anything
+      beyond an address — a question no public document answers.</p>
+      <p class="small muted">The statement above is from June 2022, made to rebut an earlier round
+      of viral FASTag videos, and describes the design as it stood then. We did not test any plaza's
+      present implementation. The procedural guidelines we did read specify functions — lane
+      authentication, exception-list refresh, fare rules — without naming whitelisting or HSM
+      placement, so the locks are the operator's stated design, not a control we verified.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="asset">
+    <div class="inner prose">
+      <h2>What sits on that box</h2>
+      <p>This is where most commentary goes wrong in both directions — treating a plaza server as a
+      payment vault, or as a useless cash register. It is neither. It is an operational server with
+      a database and a network path, and the interesting material is a mixture of the two.</p>
+      <div class="table-wrap" role="region" aria-label="What a plaza server holds" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Artifact</th><th scope="col">What it contains</th><th scope="col">Status</th><th scope="col">What it enables</th></tr></thead>
+        <tbody>
+          <tr><td>Transaction journal / TMS database</td><td>Tag ID and TID, lane, vehicle class, timestamp, amount, pass and exemption flags</td><td><span class="pill on">confirmed</span> — required by ICD and audit trail</td><td>Movement history for every tag read at that plaza; a tracking dataset for regulars on the corridor</td></tr>
+          <tr><td>Local exemption and pass lists</td><td>Tags of local residents, monthly and annual pass holders, with vehicle numbers</td><td><span class="pill on">confirmed</span> — acquirer shares local exemption files with plazas</td><td>A ready-made list of people who live near a plaza, and their vehicles</td></tr>
+          <tr><td>Exception list copy</td><td>Hotlisted, blacklisted, low-balance and closed tags</td><td><span class="pill on">confirmed</span> — synced from acquirer to plaza</td><td>Current tag status, refreshed in minutes; useful for social engineering and for testing cloned tags</td></tr>
+          <tr><td>Fare and business-rule configuration</td><td>Plaza and lane IDs, vehicle-class fares, discounts, TMS settings</td><td><span class="pill warn">inferred</span> — configuration described in the guidelines, not itemised</td><td>Understanding of how money is computed here; tampering potential if write access exists</td></tr>
+          <tr><td>Connectivity configuration</td><td>Acquirer host addresses and ports, allow-lists, SFTP paths, VPN and remote-support settings, service accounts, database connection strings</td><td><span class="pill warn">inferred</span> — the documented interfaces imply these; content unseen</td><td>The map for a follow-on intrusion into the acquirer link — which host to talk to, which ID to present</td></tr>
+          <tr><td>Certificates and keys</td><td>References to signing and transport certificates, HSM or token bindings</td><td><span class="pill">not tested</span> — nothing published on what was in this set</td><td>If a private key or a reusable credential was present, the severity changes materially</td></tr>
+          <tr><td>Images</td><td>Vehicle snapshots and AVC profiles from the lanes</td><td><span class="pill warn">inferred</span> — retained at the acquirer for a year; plaza copies vary</td><td>Registration plates tied to tag IDs and times</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Note what is <em>not</em> on the list: tag balances, the tag-to-bank mapping, the national
+      blacklist, the switch. Those live at the issuer and the mapper. A configuration set is a map
+      of the door, not the key to the vault — unless it happens to carry a credential, which is the
+      single unknown that would change the severity most.</p>
+      <p>The server itself is ordinary: IHMCL's specification for an ETC (plaza) server asks for
+      Windows, UNIX or Linux with Oracle SQL or an approved equivalent, doing control, storage,
+      processing and administration locally. That is a commodity box in a control room, maintained
+      by a concessionaire's IT staff or a systems integrator — and, in the pattern Apiiro describes,
+      sometimes a machine that is not the operator's own.<sup class="fn"><a href="#r5">[5]</a><a href="#r6">[6]</a></sup></p>
     </div>
   </section>
 
   <section class="block" id="harms">
     <div class="inner prose">
-      <h2>Harm, qualified</h2>
-      <p>Depth of access drives harm, not the number of countries in a campaign. Bounds used below:
-      about <strong>1,050 national-highway fee plazas</strong>; <strong>365.09 million</strong> NETC
-      transactions worth <strong>₹7,785.98 crore</strong> in October 2026 with
-      <strong>131.65 million</strong> tags issued; <strong>4.45 billion</strong> transactions in
-      FY26; over <strong>98%</strong> of user-fee collection on FASTag. That averages to roughly
-      <strong>11,600 transactions and ₹24.7 lakh per plaza per day</strong> at about
-      <strong>₹213 a ticket</strong> — averages for bounding, not a victim estimate.</p>
+      <h2>Harm, qualified by what would have to be true</h2>
+      <p>Depth of access drives harm, not the number of countries in a campaign. The bounds below
+      use October 2026 NETC volumes — <strong>365.09 million</strong> transactions worth
+      <strong>₹7,785.98 crore</strong>, <strong>131.65 million</strong> tags — which average to
+      roughly <strong>11,600 transactions and ₹24.7 lakh per plaza per day</strong> at about
+      <strong>₹213 a ticket</strong>. Averages only; metro and arterial plazas run far higher.</p><sup class="fn"><a href="#r8">[8]</a></sup>
       <div class="table-wrap" role="region" aria-label="Harm scenarios" tabindex="0">
       <table>
-        <thead><tr><th scope="col">#</th><th scope="col">Scenario</th><th scope="col">What must be true</th><th scope="col">Evidence today</th><th scope="col">Likelihood</th><th scope="col">Consumer / operator / system</th></tr></thead>
+        <thead><tr><th scope="col">#</th><th scope="col">Scenario</th><th scope="col">What must be true</th><th scope="col">Who carries the loss</th><th scope="col">How a road user would notice</th><th scope="col">Likelihood</th></tr></thead>
         <tbody>
-          <tr><td>S0</td><td>Misattribution — the “NETC” files belong to a demo or unrelated context</td><td>Apiiro misread folder names</td><td>Apiiro says a named organisation’s internal files; no raw strings published</td><td>Low–medium</td><td>Low / low / low (reputational)</td></tr>
-          <tr><td>S1</td><td>Configs enumerated, not transferred</td><td>Only listing commands; no delivery</td><td>Exactly what the source can and cannot show: orders, not arrivals</td><td><strong>Most consistent with the evidence</strong></td><td>Near-zero / low / low</td></tr>
-          <tr><td>S2</td><td>Configs transferred from a contractor or backup host</td><td>Download executed and returned</td><td>Not shown; results went to private repos</td><td>Plausible, unverified</td><td>Low–medium / medium / low</td></tr>
-          <tr><td>S3</td><td>The host held more than configs — transactions, images, logs</td><td>It was a shared backup or TMS server with broader file access</td><td>Apiiro raises “contractor’s computer or a shared backup server”; no file list</td><td>Possible, unsupported</td><td>Medium / medium / low–medium</td></tr>
-          <tr><td>S4</td><td>Foothold at a TMS vendor or acquirer serving many plazas</td><td>The machine’s owner is a shared service, and access spread</td><td>None; Apiiro did not name the owner</td><td>Unsupported</td><td>Medium–high / high / medium</td></tr>
-          <tr><td>S5</td><td>Compromise of the NETC mapper or switch at NPCI</td><td>Access to NPCI core, not a plaza edge</td><td>None; contradicts the wording and the architecture</td><td>Unsupported</td><td>High / high / high</td></tr>
-          <tr><td>S6</td><td>Second-order harms: phishing, misinformation, policy overreach</td><td>The incident becomes a story regardless of S1–S5</td><td>Already happening at low volume</td><td><strong>Near-certain</strong></td><td>Low–medium / — / low–medium</td></tr>
+          <tr>
+            <td>S1</td>
+            <td>Reconnaissance only: configs listed, not sent</td>
+            <td>Only listing commands executed; no delivery</td>
+            <td>Nobody — no money, no data leaves</td>
+            <td>Nothing</td>
+            <td><strong>Most consistent with the evidence</strong></td>
+          </tr>
+          <tr>
+            <td>S2</td>
+            <td>Configuration set transferred from a contractor or backup host</td>
+            <td>A delivery ran and the file came back; the host is not the plaza's own</td>
+            <td>Operator: rotation of endpoints, credentials, certificates; intrusion cost</td>
+            <td>Nothing directly — the harm is a future intrusion, not this one</td>
+            <td>Plausible, unverified</td>
+          </tr>
+          <tr>
+            <td>S3</td>
+            <td>Transaction data or exemption lists on the same host</td>
+            <td>Shared backup or TMS server, and file-manager access beyond the config folder</td>
+            <td>Operator and, under DPDP from May 2027, the data fiduciary</td>
+            <td>Nothing at the toll; the harm is a movement and residence dataset about people</td>
+            <td>Possible, unsupported</td>
+          </tr>
+          <tr>
+            <td>S4</td>
+            <td>Fare or exemption configuration altered</td>
+            <td>Write access, not just read; changes that survive reconciliation</td>
+            <td>Plaza or acquirer, per the 15-minute and 3-day liability rules; issuers charge back after the cooling period</td>
+            <td>Wrong fare on a statement, a pass not honoured, a disputed debit</td>
+            <td>Speculative — no evidence of writes</td>
+          </tr>
+          <tr>
+            <td>S5</td>
+            <td>Pivot from the plaza into the acquiring bank's host</td>
+            <td>The credentials and path in the config actually work from the attacker's position, and the acquirer's side is reachable</td>
+            <td>Acquirer bank — the money-adjacent party in this chain</td>
+            <td>Would surface as unauthorised or duplicated toll settlements at the bank, not as a consumer deduction</td>
+            <td>Unsupported — the step the configs would enable, not a step shown</td>
+          </tr>
+          <tr>
+            <td>S6</td>
+            <td>One TMS vendor or integrator serving many plazas</td>
+            <td>The unattributed machine is a shared service, and access spread from it</td>
+            <td>Every plaza on that vendor's estate, plus their acquirers</td>
+            <td>Widespread but still operator-side; consumers would see it as outages or disputes</td>
+            <td>Unsupported</td>
+          </tr>
+          <tr>
+            <td>S7</td>
+            <td>Cloned or spoofed tags using identifiers learned from this exposure</td>
+            <td>Tag IDs and status data plus a way to present them at a lane</td>
+            <td>Issuer first; NHAI/IHMCL's compensation fund covers proved cloned-tag fraud case by case</td>
+            <td>A debit for a plaza you did not cross — the one scenario a consumer would feel</td>
+            <td>Indirect and unproven here; cloning fraud exists independently of this intrusion</td>
+          </tr>
+          <tr>
+            <td>S8</td>
+            <td>Phishing and misinformation riding the story</td>
+            <td>Nothing — it is already happening</td>
+            <td>The person who pays</td>
+            <td>An SMS or call about pending toll dues with a link to “clear” them</td>
+            <td><strong>Near-certain, independent of S1–S7</strong></td>
+          </tr>
         </tbody>
       </table>
       </div>
-      <h3>Can stolen plaza configs move money? Mostly no — and that distinction is the story</h3>
-      <p>Authorisation is not decided at the plaza. The lane reads the tag, the acquirer asks the
-      mapper, the switch routes, the issuer pays. If a config carried a usable credential — which
-      nothing here claims — an attacker with acquirer-host access and valid plaza IDs could attempt
-      fabricated submissions; duplicate checks, issuer-side checks and T+1/T+3 reconciliation
-      constrain that. At ₹213 a ticket, one plaza-year is roughly ₹89 crore of toll value and 1%
-      manipulation roughly ₹89 lakh — arithmetic for calibration, not a loss estimate.</p>
-      <h3>Privacy harm, if S3 is true</h3>
-      <p>A plaza’s transaction feed carries tag ID, lane ID, vehicle registration number, vehicle
-      class, timestamp and amount, plus camera images at MLFF lanes. One plaza-day is about 11,600
-      vehicle reads on average; one plaza-year about 4.2 million. Those are movement records — where
-      a vehicle was, when, repeatedly — and a registration number is personal data under the DPDP
-      Act. The bound is also the limit: the research describes configs, not transaction feeds. A
-      ten-plaza backup would be roughly 116,000 reads a day; that is an illustration, not an
-      estimate.</p>
-      <p><strong>Net position:</strong> S1 with an S3 tail risk. Near-zero demonstrated consumer
-      harm, a real but bounded intelligence loss for a future intrusion, and a second-order
-      phishing problem that is already live.</p>
+      <h3>The two paths worth reasoning about</h3>
+      <p><strong>Reconnaissance into a follow-on intrusion (S1 → S2 → S5).</strong> This is the
+      pattern the log supports elsewhere: at Taiwan's infrastructure contractors they ordered metro
+      maintenance source trees, a water utility's smart-meter documentation, industrial control
+      configs and a camera maker's private key; at military suppliers, diagrams, CAD drawings and IP
+      tables. Configuration is what they collect when they intend to come back. A plaza config tells
+      an operator which acquirer host to address, which plaza and lane IDs to present and which
+      transport it uses — exactly the vocabulary of a fabricated or replayed transaction. What it
+      does not supply is a balance, a live tag, or a way past the mapper.</p>
+      <p><strong>Identifier theft into fraud (S3 → S7).</strong> If the host held transaction logs or
+      exemption lists, the material is tag ID with vehicle number and time — a tracking dataset for
+      commuters, and a credible prop for impersonation. This is where consumer harm becomes
+      conceivable: not a mass deduction, but targeted fraud that quotes real trips, plus the
+      privacy loss of a corridor's movement history. It requires a fact nobody has published: that
+      the machine held more than configuration.</p>
+      <p><strong>What the design already absorbs.</strong> Fabricated transactions run into duplicate
+      checks, issuer-side balance checks, T+1 reconciliation and the 15-minute/3-day windows; cloned
+      tags are anticipated by the compensation fund; a plaza cannot move money because it never held
+      the balance. That is why every scenario above S4 needs a fact about the acquirer or the vendor,
+      not about the plaza.</p>
     </div>
   </section>
 
-  <section class="block alt" id="protect">
+  <section class="block alt" id="ledger">
     <div class="inner prose">
-      <h2>What is actually live: toll-dues phishing</h2>
-      <p>The predictable consumer harm from a story like this is not a deduction. It is a call or
-      an SMS saying your FASTag has a pending toll, or that your tag will be blacklisted, with a
-      link to “clear” it. That wave does not need the intrusion to be real. India’s tag base is
-      131.65 million with ~365 million transactions a month, and the programme is moving into
-      barrier-free MLFF/ANPR plazas — every one of those is a plausible pretext.</p>
-      <ul>
-        <li><strong>Recharge only in your issuer’s app, your bank’s app, or the official
-        IHMCL/NETC channels.</strong> No SMS link, no “toll clearance” page, no caller-guided UPI
-        collect request.</li>
-        <li><strong>Never share an OTP, and never approve a UPI collect request</strong> you did not
-        initiate. A collect request is a demand for money, not a refund.</li>
-        <li><strong>Check the tag, not the message:</strong> balance and statement sit in the issuer
-        app; dispute a deduction there or with the plaza’s acquirer, and keep the lane receipt.</li>
-        <li><strong>Report</strong> to <span class="mono">cybercrime.gov.in</span> (1930) and to
-        NPCI/IHMCL through their published grievance channels. A blackmail-style “pay or your tag is
-        blocked” message is fraud regardless of what the news says this week.</li>
-      </ul>
-      <p class="small muted">This is fraud-awareness, not evidence of this intrusion. We have no
-      evidence that any FASTag holder’s data was exposed by the activity the tweet describes.</p>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="inner prose">
-      <h2>The accountability gap</h2>
-      <ul>
-        <li><strong>CERT-In Directions 2022:</strong> specified incidents are reportable within
-        <strong>six hours</strong> of notice, with ICT logs retained <strong>180 days</strong> in
-        India. A covered entity notified from 19 November would have had a six-hour clock. Whether
-        it ran is not public.</li>
-        <li><strong>DPDP:</strong> the Rules were notified in November 2025, but the
-        breach-intimation procedure commences <strong>13 May 2027</strong>. Until then there is no
-        operative Data Protection Board notification route; CERT-In remains the practical channel.</li>
-        <li><strong>RBI / NPCI:</strong> NETC is a payment system under NPCI; incident reporting to
-        the regulator is confidential and not a public register.</li>
-        <li><strong>NCIIPC:</strong> transport and BFSI are recognised CII sectors, but no public
-        notification naming NETC was found. We do not assert CII status either way.</li>
-      </ul>
-      <p>The practical consequence: if the affected party is a private concessionaire or a TMS
-      vendor, the filing is confidential, no consumer-facing disclosure duty is operative, and the
-      public may never learn which plaza was involved or how many records — if any — were involved.
-      That is the part of this story a consumer can actually hold someone to.</p>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="inner prose">
-      <h2>What would move this</h2>
-      <ol>
-        <li><strong>CERT-In</strong> — whether India was among the 17 CERTs Apiiro notified, and
-        whether the affected organisation was IHMCL, a concessionaire, an acquirer bank or a TMS
-        vendor. A status line, not a case file.</li>
-        <li><strong>NPCI / IHMCL</strong> — whether any plaza server or TMS instance showed the
-        indicators (GitHub API polling from a server, commits authored <span class="mono">INSOMNIA
-        &lt;INSOMNIA@github.com&gt;</span>, a MeshCentral agent), and whether plaza–acquirer links
-        were rotated.</li>
-        <li><strong>Apiiro</strong> — how the country attribution was made, given the machine’s
-        owner was not shown: named organisation, or path strings only. A methodological answer is
-        still possible even with case indicators withheld.</li>
-        <li><strong>Plaza operators and acquirers</strong> — egress rules for
-        <span class="mono">api.github.com</span> from servers; MeshCentral inventory; files named
-        <span class="mono">main.&lt;code&gt;.&lt;4&gt;.js</span> appearing and then bulk-deleted.</li>
-      </ol>
-      <p>Any one of these lands, and the probability table above shifts. Until then, the honest
-      state of the question is: a verified quote, an unverified breach.</p>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="inner prose">
-      <h2>Calibrated phrasing</h2>
-      <div class="table-wrap" role="region" aria-label="Phrasing by scenario" tabindex="0">
+      <h2>What is verified, and what is not</h2>
+      <p>Status vocabulary is fixed: <span class="pill on">confirmed</span> means we saw it in a
+      primary source or a specification; <span class="pill warn">inferred</span> means it follows
+      from documented architecture; <span class="pill">not tested</span> means nobody has produced
+      the evidence either way — which includes “no denial exists”.</p>
+      <div class="table-wrap" role="region" aria-label="Verification ledger" tabindex="0">
       <table>
-        <thead><tr><th scope="col">If the facts are…</th><th scope="col">Say</th><th scope="col">Do not say</th></tr></thead>
+        <thead><tr><th scope="col">#</th><th scope="col">Claim</th><th scope="col">Evidence</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><td>S1 (most likely today)</td><td>“Operators enumerated an Indian toll-plaza server’s configuration files; the research does not show the files were taken.”</td><td>“FASTag was hacked” / “NETC breached”</td></tr>
-          <tr><td>S2</td><td>“The files were requested and may have been transferred; the researchers cannot show delivery because results went to private repositories.”</td><td>“Data was stolen”, as fact</td></tr>
-          <tr><td>S3</td><td>“If the host was a shared backup, exposure could extend beyond configs to transaction records — unverified.”</td><td>“Millions of vehicle records leaked”</td></tr>
-          <tr><td>S4</td><td>“No evidence of vendor or acquirer compromise has been published.”</td><td>“The tolling supply chain is compromised”</td></tr>
-          <tr><td>S5</td><td>“Nothing in the source supports a NETC core compromise.”</td><td>“NPCI’s servers were accessed”</td></tr>
-          <tr><td>S6</td><td>“Expect toll-dues phishing; verify only in the official app or your bank’s SMS.”</td><td>“Pay the pending toll via this link”</td></tr>
+          <tr><td>E1</td><td>A two-year, 23-country espionage campaign sent commands through public GitHub repositories</td><td>Apiiro's decode of 80,409 commands; Kaspersky's implant analysis</td><td><span class="pill on">confirmed</span></td></tr>
+          <tr><td>E2</td><td>One Indian asset appears in the log, described as a toll-plaza server's configuration files</td><td>Apiiro, verbatim</td><td><span class="pill on">confirmed</span> (as the source's characterisation)</td></tr>
+          <tr><td>E3</td><td>The asset is edge infrastructure, not NPCI's mapper or switch</td><td>Apiiro wording; IHMCL architecture</td><td><span class="pill on">confirmed</span></td></tr>
+          <tr><td>E4</td><td>The machine belonged to NETC, a concessionaire or a named vendor</td><td>India is one of seven countries where “the owner is not shown”</td><td><span class="pill">not tested</span> — explicitly unattributed</td></tr>
+          <tr><td>E5</td><td>The files were transferred</td><td>“What they ordered, not what arrived”; results in private repositories</td><td><span class="pill">not tested</span></td></tr>
+          <tr><td>E6</td><td>The host held transaction records or images</td><td>No file list published; the entry says “configs”</td><td><span class="pill">not tested</span></td></tr>
+          <tr><td>E7</td><td>Independent corroboration of the India element</td><td>Kaspersky names a Taiwanese victim environment; Sophos lists the Philippines, Taiwan, Afghanistan and Namibia; Apiiro is the only decoder of the commands</td><td><span class="pill">not tested</span> — single source</td></tr>
+          <tr><td>E8</td><td>Indian authorities were notified or responded</td><td>No advisory, statement or media report found, 3–4 December</td><td><span class="pill">not tested</span></td></tr>
+          <tr><td>E9</td><td>A tag, balance or toll transaction was affected</td><td>Nothing in any source</td><td><span class="pill">not tested</span> — no evidence of consumer impact</td></tr>
+          <tr><td>E10</td><td>The operators were a mainland China office team</td><td>Working hours, holiday calendar, tool paths, hostname clustering</td><td><span class="pill warn">inferred</span> — the researchers' assessment, not proof</td></tr>
         </tbody>
       </table>
       </div>
-      <p><strong>Bottom line:</strong> publishable as a verified quote, not as a verified breach.
-      The claim that survives contact with the source is narrow, technical and worth watching. The
-      claim that spreads is broader, louder and false.</p>
+      <p class="small muted">Method: Apiiro's page blocks plain fetches, so it was read through a
+      text reader; Kaspersky part 1 and Sophos's Bronze Sandcastle post were pulled and searched for
+      India/NETC/FASTag with no hits; IHMCL's NETC procedural guidelines and ICD were read for the
+      architecture and liability rules. No Indian system was probed, no request sent to NPCI, IHMCL,
+      NHAI, any concessionaire or any vendor.</p>
+    </div>
+  </section>
+
+  <section class="block" id="protect">
+    <div class="inner prose">
+      <h2>If you use FASTag</h2>
+      <p>Nothing here says your money is at risk. What it does say is that a plausible story about
+      toll systems is now circulating, and that is the raw material for fraud. Practical rules that
+      hold whatever turns out to be true:</p>
+      <ul>
+        <li><strong>Recharge and check in the issuer's app</strong> — your bank's, or the IHMCL/NETC
+        channels. Not a link in an SMS, not a “toll clearance” page, not a caller who offers to
+        verify your tag.</li>
+        <li><strong>Never share an OTP; never approve a UPI collect request</strong> you did not
+        originate. A collect request takes money; it does not refund it.</li>
+        <li><strong>Use the 2018 rule if a lane fails.</strong> If ETC infrastructure cannot read
+        your working tag, you are entitled to pass without paying and to a zero-amount receipt. Ask
+        for it.</li>
+        <li><strong>Watch the statement, not the news.</strong> A debit for a plaza you did not
+        cross, or a pass that stopped working, is a dispute with your issuer first. Issuers raise
+        chargebacks after the cooling period; keep your lane receipts and SMS alerts.</li>
+        <li><strong>Report suspected cloning</strong> to the issuer and to IHMCL/NHAI channels, and
+        fraud to <span class="mono">cybercrime.gov.in</span> or 1930. Proved cloned-tag fraud is
+        covered by an NHAI/IHMCL compensation process, case by case.</li>
+        <li><strong>Do not pay a “pending toll” link.</strong> No toll authority collects dues
+        through an SMS link or a UPI collect request. If you are unsure, open the issuer app and
+        look.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="accountability">
+    <div class="inner prose">
+      <h2>Who should be answering, and about what</h2>
+      <p>Four questions decide whether this is a footnote or an incident. None has a public answer
+      today.</p>
+      <ol>
+        <li><strong>To CERT-In:</strong> was India among the 17 countries whose CERTs received
+        Apiiro's victim list, and was the notified organisation IHMCL, a concessionaire, an
+        acquiring bank or a TMS vendor? A status line, not a case file.</li>
+        <li><strong>To NPCI and IHMCL:</strong> has any plaza server or TMS instance been checked
+        for the GitDoor indicators (GitHub API polling from a server, <span class="mono">INSOMNIA</span>
+        commits, a MeshCentral agent), and were plaza-to-acquirer credentials and certificates
+        rotated as a precaution?</li>
+        <li><strong>To the acquiring banks:</strong> did any plaza on your estate re-key its
+        connectivity after 19 November? A bank's acquiring host is the component that would carry
+        real exposure, and it holds the logs that would settle the question.</li>
+        <li><strong>To Apiiro:</strong> how was the country attribution made for a machine whose
+        owner is not shown — a naming string in a path, or an organisation name? A methodological
+        answer is possible even with case indicators withheld.</li>
+      </ol>
+      <p>The reporting surface is thin, and that is a consumer problem in itself. Under CERT-In's
+      2022 directions a specified incident is reportable within <strong>six hours</strong> and ICT
+      logs must be retained <strong>180 days</strong> in India — but the filing goes to the regulator,<sup class="fn"><a href="#r11">[11]</a></sup>
+      not to the public. The DPDP Rules were notified in November 2025, yet the breach-intimation
+      duty commences only on <strong>13 May 2027</strong>, so there is no operative obligation to<sup class="fn"><a href="#r12">[12]</a></sup>
+      tell anyone whose tag data might have been on that machine. NETC incident reporting to RBI and
+      NPCI is confidential. If the affected party turns out to be a private concessionaire or a
+      systems integrator, the public may never learn which plaza was involved or whether a single
+      record left the building.</p>
+    </div>
+  </section>
+
+  <section class="block" id="defenders">
+    <div class="inner prose">
+      <h2>For defenders: what to look for</h2>
+      <p>These indicators are published by the researchers and are safe to hunt for on your own
+      estate. A plaza operator, a TMS vendor or an acquiring bank can check all of them without
+      touching anyone else's system.</p>
+      <ul>
+        <li><strong>Who talks to GitHub.</strong> A server — or a desktop outside engineering —
+        polling <span class="mono">api.github.com</span> repository contents around the clock, nights
+        and weekends included. On Linux fleets the operators also wrote an autorun script on a QNAP
+        NAS, so storage appliances belong on the list.</li>
+        <li><strong>Commits by</strong> <span class="mono">INSOMNIA &lt;INSOMNIA@github.com&gt;</span>,
+        message <span class="mono">commit from INSOMNIA</span>, in any repository your organisation
+        can see.</li>
+        <li><strong>The command-file pattern:</strong> <span class="mono">main.&lt;code&gt;.&lt;4
+        chars&gt;.js</span> or <span class="mono">main.&lt;code&gt;.js</span>, optionally ending
+        <span class="mono">.kmap</span>, <span class="mono">.pmap</span>,
+        <span class="mono">.apmap</span>, <span class="mono">.swp</span> or
+        <span class="mono">.tmp</span>, appearing and then deleted in bulk.</li>
+        <li><strong>MeshAgent on a machine that should not have it.</strong> Kaspersky's sample is
+        MD5 <span class="mono">74b025084026d8d9a64661bf995d835b</span>, reaching
+        <span class="mono">wss://27.102.66[.]162:443/agent.ashx</span>; the dropped trio is a signed
+        binary plus a loader DLL plus <span class="mono">config.ini</span> in the same folder.</li>
+        <li><strong>Sideloaded loaders beside legitimate programs:</strong>
+        <span class="mono">jli.dll</span>, <span class="mono">SbieDll.dll</span>,
+        <span class="mono">python39.dll</span>, <span class="mono">WINMM.dll</span>,
+        <span class="mono">libcef.dll</span> next to <span class="mono">javaw.exe</span>,
+        <span class="mono">start.exe</span>, <span class="mono">pythonw.exe</span> or
+        <span class="mono">zoomit.exe</span>.</li>
+        <li><strong>Egress policy.</strong> Few networks block GitHub; that is the design. A plaza
+        server has no business polling a code host. Allow-list the acquirer endpoints and deny the
+        rest.</li>
+      </ul>
+      <p>One consolation in the design: the channel is also the cure. Anyone who can write to the
+      repository can command the implant — which is how the FBI removed PlugX from thousands of US
+      computers in 2025, using the malware's own self-delete. GitHub removed all 104 repositories on
+      25 November; whether any implant in India is still polling a copy nobody has found is an open
+      question.</p>
     </div>
   </section>
 
@@ -363,29 +648,35 @@
     <div class="inner prose">
       <h2>Sources and method</h2>
       <p class="small">Passive, source-chain verification. No Indian system was probed, no request
-      was sent to NPCI, IHMCL, NHAI or any concessionaire, and no victim was contacted. Evidence
-      hashes and the full claim review, including the scenario calculus, live in our desk note
+      was sent to NPCI, IHMCL, NHAI, any concessionaire or any vendor, and no victim was contacted.
+      Evidence hashes and the full claim review, including the harm calculus behind the table above,
+      live in our desk note
       <span class="mono">CyberOpsec/reviews/2026-12-04-netc-shadowcloud-claim-review.md</span>.
       Related work on tolling: <a href="../pages/fastag-bypass.html">The FASTag bypass</a> ·
       <a href="../pages/toll-shadow-apps.html">Shadow Toll</a>.</p>
+      <p class="small muted">Provenance: this page grew out of a claim check — a 3 December 2026 post read the India
+      clause as a FASTag "hack". The clause is about a server, quoted accurately and read too
+      widely. Nothing here rests on that reading; the analysis is built from the two research reports and IHMCL's own
+      specifications.</p>
       <ul class="small">
-        <li>Krutik, X post, 3 Dec 2026 — <a href="https://x.com/krutikvirani/status/2128718885331653048" rel="noopener">x.com/krutikvirani</a></li>
-        <li>Apiiro, “GitDoor: Chinese espionage commands decoded from GitHub”, 2 Dec 2026 — <a href="https://apiiro.com/blog/gitdoor" rel="noopener">apiiro.com/blog/gitdoor</a></li>
-        <li>Kaspersky Securelist, Operation ShadowCloud — <a href="https://securelist.com/operation-shadowcloud-gitdoor/122004/" rel="noopener">securelist.com</a></li>
-        <li>Sophos, Bronze Sandcastle — <a href="https://www.sophos.com/en-us/blog/bronze-sandcastle-deploys-modified-meterpreter-shells" rel="noopener">sophos.com</a></li>
-        <li>IHMCL, NETC process guide v2.1 — <a href="https://ihmcl.co.in/wp-content/uploads/2025/12/NETC_PG_V2.1.pdf" rel="noopener">ihmcl.co.in</a></li>
-        <li>NPCI, NETC/FASTag product overview — <a href="https://www.npci.org.in/what-we-do/netc-fastag/product-overview" rel="noopener">npci.org.in</a></li>
-        <li>NPCI clarification on FASTag videos (whitelisting, HSM) — <a href="https://www.livemint.com/news/india/baseless-and-false-videos-on-fastag-npci-issues-clarification-11656169144599.html" rel="noopener">livemint.com</a></li>
-        <li>Medianama, FASTag transactions Oct 2026 — <a href="https://www.medianama.com/2026/11/223-fastag-transactions-rise-october-2026-highest" rel="noopener">medianama.com</a></li>
-        <li>The Hindu, plaza count and barrier-free targets — <a href="https://www.thehindu.com/news/national/40-lakh-annual-fastag-passes-issued-since-august-barrier-free-toll-collection-by-2026-gadkari/article70410948.ece" rel="noopener">thehindu.com</a></li>
-        <li>Economic Times, FY26 toll revenue — <a href="https://m.economictimes.com/industry/transportation/roadways/india-toll-revenue-hits-record-82900-crore-up-14-in-fy26/articleshow/130008316.cms" rel="noopener">economictimes.com</a></li>
-        <li>PIB, FASTag share of user-fee collection — <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2287760" rel="noopener">pib.gov.in</a></li>
-        <li>CERT-In Directions 2022 (six-hour reporting, 180-day logs) — <a href="https://www.securifii.com/insights/cert-in-directions" rel="noopener">summary</a></li>
-        <li>DPDP Rules commencement status — <a href="https://consentos.in/learn/dpdp-rules-notification-status" rel="noopener">consentos.in</a></li>
+        <li id="r1">Apiiro, “GitDoor: Chinese espionage commands decoded from GitHub”, 2 Dec 2026 — <a href="https://apiiro.com/blog/gitdoor" rel="noopener">apiiro.com/blog/gitdoor</a> (commands, victim list, India entry, method, indicators)</li>
+        <li id="r2">Kaspersky Securelist, “Operation ShadowCloud”, part 1, 17 Nov 2026 — <a href="https://securelist.com/operation-shadowcloud-gitdoor/122004/" rel="noopener">securelist.com</a> (MeshAgent entry, loaders, GitDoor and GraphDoor)</li>
+        <li id="r3">Sophos, “Bronze Sandcastle deploys modified Meterpreter shells” — <a href="https://www.sophos.com/en-us/blog/bronze-sandcastle-deploys-modified-meterpreter-shells" rel="noopener">sophos.com</a> (overlapping fragment: Philippines, Taiwan, Afghanistan, Namibia)</li>
+        <li id="r4">IHMCL, NETC Procedural Guidelines v2.1, 237 pp — <a href="https://ihmcl.co.in/wp-content/uploads/2025/12/NETC_PG_V2.1.pdf" rel="noopener">ihmcl.co.in</a> (§3.1 plaza server and acquirer, §3.1.3 fare flow, §3.1.4 exception list, §3.2 liability windows, compensation fund)</li>
+        <li id="r5">IHMCL, NETC Interface Control Document 2.5 — <a href="https://ihmcl.co.in/wp-content/uploads/2021/07/ICD-2-5-Document.pdf" rel="noopener">ihmcl.co.in</a> (lane components, transaction fields)</li>
+        <li id="r6">IHMCL, RFP for ETC system integrators, 2022 — <a href="https://ihmcl.co.in/wp-content/uploads/2022/01/RFP-03.01.2022.pdf" rel="noopener">ihmcl.co.in</a> (ETC/plaza server specification: Windows/UNIX/Linux, Oracle SQL or equivalent)</li>
+        <li id="r7">The New Indian Express, 30 Oct 2025 — <a href="https://www.newindianexpress.com/nation/2025/Oct/30/nhai-cuts-toll-collection-costs-by-44-per-cent-through-contract-reforms-tighter-monitoring" rel="noopener">newindianexpress.com</a> (~1,200 plazas; ₹28,823 crore collected, ₹26,149 crore remitted, FY 2024-25)</li>
+        <li id="r8">Medianama, FASTag transactions October 2026 — <a href="https://www.medianama.com/2026/11/223-fastag-transactions-rise-october-2026-highest" rel="noopener">medianama.com</a> (365.09 m transactions, ₹7,785.98 crore, 131.65 m tags)</li>
+        <li id="r9">ET Infra, barrier-less tolling at 200 plazas by FY27 — <a href="https://infra.economictimes.indiatimes.com/news/roads-highways/ihmcl-to-launch-barrier-less-tolling-system-at-200-national-highways-fee-plazas-by-fy27/129127352" rel="noopener">infra.economictimes.indiatimes.com</a></li>
+        <li id="r10">NPCI clarification on viral FASTag videos (acquirer–plaza link whitelisting, server-room HSM) — <a href="https://www.livemint.com/news/india/baseless-and-false-videos-on-fastag-npci-issues-clarification-11656169144599.html" rel="noopener">livemint.com</a></li>
+        <li id="r11">CERT-In Directions 2022 (six-hour reporting, 180-day logs) — <a href="https://www.securifii.com/insights/cert-in-directions" rel="noopener">summary</a></li>
+        <li id="r12">DPDP Rules commencement status — <a href="https://consentos.in/learn/dpdp-rules-notification-status" rel="noopener">consentos.in</a></li>
+        <li id="r13">The gazette rule on free passage when ETC infrastructure fails (7 May 2018), as reproduced in the NETC guidelines, §3.2 failure scenarios</li>
       </ul>
     </div>
   </section>
 </main>
+
 
 <footer>
   <div class="inner">

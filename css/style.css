@@ -226,10 +226,26 @@ section.block.alt { background: rgba(15,22,16,0.5); border-top: 1px solid var(--
 .page-hero .crumb a:hover { color: var(--accent); }
 .page-hero h1 { margin: 0 0 10px; }
 .page-hero .lede { color: var(--muted); max-width: 780px; font-size: 1.06rem; }
+
+/* flow chain (used by incident pages) */
+.flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.flow .node { flex: 1 1 150px; min-width: 140px; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.86rem; }
+.flow .node b { display: block; color: var(--fg-strong); margin-bottom: 4px; }
+.flow .node span { color: var(--muted); }
+.flow .arrow { align-self: center; color: var(--accent); font-weight: 700; }
+@media (max-width: 640px) { .flow .arrow { transform: rotate(90deg); margin: 0 auto; } }
+
 .page-hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .prose blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 3px solid var(--line-strong); background: var(--bg1); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--muted); }
 .prose blockquote p { margin: 0; }
 .prose blockquote strong { color: var(--fg-strong); }
+.prose sup.fn { font-size: 0.72em; line-height: 0; vertical-align: super; }
+.prose sup.fn a { color: var(--muted); text-decoration: none; padding: 0 1px; }
+.prose sup.fn a:hover { color: var(--accent); }
+.prose li:target, .prose li:target { background: rgba(57,217,138,0.06); }
+.prose sup.fn { font-size: 0.72em; line-height: 0; vertical-align: super; }
+.prose sup.fn a { color: var(--accent); text-decoration: none; padding: 0 1px; }
+.prose sup.fn a:hover { text-decoration: underline; }
 
 .prose { max-width: 860px; }
 .prose p { margin: 0 0 18px; }
