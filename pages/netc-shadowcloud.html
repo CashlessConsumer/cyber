@@ -94,6 +94,7 @@
         money.
       </p>
       <div class="cta-row">
+        <a class="cta" href="#tldr">TL;DR ↓</a>
         <a class="cta ghost" href="#intrusion">The intrusion ↓</a>
         <a class="cta ghost" href="#architecture">What the box is ↓</a>
         <a class="cta ghost" href="#locks">The three locks ↓</a>
@@ -103,19 +104,31 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="tldr">
     <div class="inner">
-      <div class="callout">
-        <p><strong>Established:</strong> an operator team ordered the configuration files of a
-        toll-plaza server inside India's NETC system; the campaign is two years old, ran through
-        public GitHub repositories, and <em>kept running after Kaspersky exposed it on 17 November
-        2026</em>.</p>
-        <p><strong>Not established:</strong> that the files were delivered (the researchers report
-        orders, not arrivals), that the machine belonged to NETC or any named Indian entity
-        (Apiiro could not attribute its owner), or that a tag, a balance or a toll transaction was
-        touched.</p>
-        <p><strong>Consumer position:</strong> no evidence of loss. The live risk to a road user is
-        toll-dues phishing that this story feeds, not a deduction caused by this intrusion.</p>
+      <div class="tldr" role="note" aria-label="Summary for general readers">
+        <h2>TL;DR — if you read nothing else</h2>
+        <ul>
+          <li><strong>A Chinese-speaking espionage group ran its spying through public GitHub for two years.</strong>
+          Every order it sent to an infected computer was stored as a public commit. Researchers at Apiiro
+          recovered and decoded 80,409 of those orders, against 23 countries.</li>
+          <li><strong>One target was a toll-plaza computer in India.</strong> That is the machine in a toll
+          booth's control room that records FASTag reads and passes them to the bank. It is not NPCI's central
+          toll system, not the switch that routes payments, and not a bank.</li>
+          <li><strong>The operators asked for that machine's configuration files.</strong> Apiiro reports what
+          they ordered, not what arrived; the files they collected went to private servers the researchers did
+          not open. So: requested, not proven taken.</li>
+          <li><strong>Nobody knows whose computer it was.</strong> India is one of seven countries where the
+          machine could not be tied to the victim organisation — it may have been a contractor's PC or a shared
+          backup server. No Indian agency, bank or toll operator has said anything publicly.</li>
+          <li><strong>For a road user, no evidence of loss.</strong> Your tag balance and trip records do not
+          live on a toll-plaza computer; the money decision sits with your bank. The realistic risk is
+          <em>toll-dues phishing</em> — calls or SMS asking you to clear a "pending toll" through a link or a UPI
+          collect request. No toll authority works that way.</li>
+          <li><strong>Why it still matters:</strong> configuration files are what an intruder collects when
+          planning to come back. The value is a map — which bank host to talk to, which plaza ID to present —
+          not a vault. The damage would land in a follow-on intrusion, not in this one.</li>
+        </ul>
       </div>
     </div>
   </section>
