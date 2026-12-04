@@ -1,0 +1,162 @@
+# cyber.cashlessconsumer.in — full page summaries
+
+> Companion to [llms.txt](https://cyber.cashlessconsumer.in/llms.txt). One block per public page:
+> what it establishes, the numbers behind it, and what the page explicitly does not claim.
+> Publisher: CashlessConsumer (independent consumer collective, India). Method:
+> https://cyber.cashlessconsumer.in/pages/about.html · Last site review: 2026-12-04.
+
+## Home — https://cyber.cashlessconsumer.in/
+
+Index of the desk. Two tracks: original research (namespace audits, disclosures, reverse engineering)
+and verification of others' breach, leak and intrusion claims. Every page names the evidence rung it
+used and marks each claim confirmed, inferred or not tested.
+
+## Method & Ethics — https://cyber.cashlessconsumer.in/pages/about.html
+
+How the work is done: passive collection and ordinary GET/HEAD requests first; anything above that
+requires a written scope card; no authentication is bypassed; no consumer PII is republished; the
+owner is notified before CERT-In; findings are published after remediation or the disclosure window.
+The desk is not CERT-In empanelled and says so on every page.
+
+## .bank.in security audit — https://cyber.cashlessconsumer.in/pages/bank-in-report.html
+
+Audit of the Reserve Bank–mandated `.bank.in` namespace and parallel financial TLDs. 4,199 subdomains
+probed for DNS resolution, HTTPS reachability and status codes, with the TLS certificate landscape
+read from Certificate Transparency logs. Companion: the IDRBT registry
+investigation (who is entitled to a `.bank.in` name vs who holds one). Datasets and a live search UI
+are public. The page does not assert compromise of any bank — it documents surface hygiene.
+
+## CERT-In · .env exposures — https://cyber.cashlessconsumer.in/pages/cert-in-dotenv.html
+
+Production `.env` files served at the web root of licensed Indian banks and financial entities,
+containing SMTP credentials and API key pairs in plaintext. Disclosed responsibly to CERT-In and RBI,
+then expanded to nine entities as the same pattern recurred. Documents the exposure class, the
+disclosure timeline and remediation status. No credentials are reproduced.
+
+## SharePoint, structurally quiet — https://cyber.cashlessconsumer.in/pages/sharepoint-structural-gaps.html
+
+An analysis, not an incident report: on-prem SharePoint's design makes read equal download, lets one
+grant cover an entire document estate, and does not watch bulk behaviour by default. That is why the
+gap never becomes a CVE and why MSRC will not file it — and why the taxonomy does not reduce blast
+radius. Explained through the BoB estate, with no victim data.
+
+## The invisible UPI library — https://cyber.cashlessconsumer.in/pages/npci-cl.html
+
+Seventeen UPI app versions (2016–2026) reverse-engineered to trace NPCI's mandatory Common Library —
+the PIN pad inside GPay, PhonePe and BHIM. Finding: every signer certificate in the corpus was already
+expired when the app shipped, and the library is a single point of failure across the UPI ecosystem.
+The evidence kit (APKs, hashes, analysis) is public for independent verification.
+
+## The FASTag bypass — https://cyber.cashlessconsumer.in/pages/fastag-bypass.html
+
+Shadow software ran at roughly 100 national-highway toll plazas for about two years, issuing
+NHAI-identical receipts while diverting cash. The page covers the case, the numbers, the court
+reversal, and what the collective demands of NPCI and NHAI. Open data: plaza registry and receipt
+samples at zo.pub. Consumer angle: the receipt a driver gets is not proof the toll reached the
+concessionaire.
+
+## Shadow Toll — report — https://cyber.cashlessconsumer.in/pages/toll-shadow-apps.html
+
+The longer report on the same case: how India's war on cash missed the till itself, why the software
+layer at a plaza is the real attack surface, and why more digitisation without IT-audit capability
+does not fix it.
+
+## India banking & fintech incident ledger — https://cyber.cashlessconsumer.in/pages/incidents.html
+
+Dated ledger of cyber incidents affecting Indian banks, payment operators and government systems, with
+entity, category tags, primary media links and our verification page where one exists. Filterable by
+the last 30 days and by tag. Each row is a pointer to evidence, not a claim of its own.
+
+## Operation ShadowCloud and India's NETC asset — https://cyber.cashlessconsumer.in/pages/netc-shadowcloud.html
+
+The one Indian host in Apiiro's 80,409 decoded GitDoor commands: a toll-plaza server whose
+configuration files were enumerated, from a log covering November 2024 to November 2026 across six
+regional teams and 23 countries. The page reconstructs the plaza-to-acquirer-to-NETC-switch chain
+against IHMCL's specification, explains what a plaza config does and does not unlock, scores eight
+harm scenarios (S1–S8), and gives FASTag phishing guidance. Established: the command log describes the
+plaza's configs being enumerated. Not established: that files were taken, that money moved, or that
+NETC/NPCI was breached. India's CERT is not confirmed as notified.
+
+## All breach verifications — https://cyber.cashlessconsumer.in/pages/breaches.html
+
+Index of leak-site claims checked at metadata level and scored on a claimbook rubric from L0
+(unsupported assertion) to L5 (corroborated by primary records). A listing on an extortion site is
+never treated as proof of a breach on its own.
+
+## Bank of Baroda breach — https://cyber.cashlessconsumer.in/pages/bob-breach.html
+
+Verification summary of Triple X's July 2026 claim against Bank of Baroda: an independent crawl of the
+public Tor listing found 162,111 files across 16,474 directories, 90 top-level directories and ≈1.07 TB
+of listed size, touching 1,088+ branches. Consumer-facing investigation, including a
+check-your-branch tool, lives at bobbreach.cashlessconsumer.in.
+
+## BoB forensic reconstruction — https://cyber.cashlessconsumer.in/pages/bob-breach-report.html
+
+Chaptered reconstruction of the BoB estate from a mirror that carries no filesystem metadata: census,
+cartography, temporal patterns, exfiltration economics and attribution limits. Method note rather than
+news: what metadata alone can and cannot establish about a leak of this scale.
+
+## Dodo Payments breach — https://cyber.cashlessconsumer.in/pages/dodo-breach.html
+
+DireWolf's August-2026 claim against Dodo Payments: 60.8 GB, four databases, roughly 39.3 million rows
+assessed at metadata level and cross-checked against the company's public response and press
+coverage. Separates what the dump shows from what the vendor says.
+
+## TN RDPR single-nodal-account heist — https://cyber.cashlessconsumer.in/pages/tn-rdpr-sna.html
+
+Open investigation. 46 unauthorised transfers moved ₹22,30,04,879 out of Tamil Nadu Rural Development's
+Single Nodal Account at HDFC Bank between 12 and 30 October 2026. The department pays through a
+commercial off-the-shelf funds-management product (SQUAREUP FMS, LeadWinner Corp) whose login page
+ships its own client-side encryption key and whose public sign-in was dead at review time. The vendor
+sits outside RBI's payment-system perimeter. Status: bank and state responses still pending.
+
+## CBI / SFMS incident — https://cyber.cashlessconsumer.in/pages/cbi-sfms.html
+
+Central Bank of India's police complaint records 187 unauthorised RTGS transfers out of its RBI
+settlement account via the SFMS messaging network, 15–17 October 2026, ₹13.97 crore. IFTAS — RBI's own
+subsidiary that runs SFMS — denies compromise. The page separates corroborated facts (the transfers,
+the complaint, the amounts) from disputed ones (the intrusion vector) and scores each claim.
+
+## Poshan Tracker → ABHA welfare fraud — https://cyber.cashlessconsumer.in/pages/poshan-abha-fraud.html
+
+Pregnant women in Ahmedabad receive calls quoting their real Poshan Tracker records and ₹12,000
+maternity entitlements, then lose money through OTP capture. Verified chain: 8.96 crore beneficiaries
+registered in Poshan Tracker (Rajya Sabha, June 2026), 5.02 crore of them (56%) seeded with an ABHA ID,
+through about 13 lakh anganwadi phones; the mobile number is printed on the downloadable ABHA card.
+Cases in Gujarat, Madhya Pradesh, Uttar Pradesh and Jharkhand. Data-protection and consent questions
+remain open; no individual beneficiary is named.
+
+## eMudhra CA compromise — https://cyber.cashlessconsumer.in/pages/emudhra.html
+
+Eight intermediate certificates from a licensed Indian CA whose private keys carried only 3–8 bits of
+randomness — one was literally the number 4. Reported October 2026; browsers distrusted the chain
+within days. The page covers consumer exposure, which Indian systems depend on the vendor, and the
+regulatory silence that followed. Companion microsite: statement, open letter to RBI and MeitY, and the
+public-audit campaign.
+
+## eMudhra — full record — https://cyber.cashlessconsumer.in/pages/emudhra/
+
+Microsite home: technical record of the eight intermediates, the timeline, the affected ecosystems, and
+links to the statement, the open letter and the campaign. Separate stylesheet; still CashlessConsumer.
+
+## eMudhra statement — https://cyber.cashlessconsumer.in/pages/emudhra/statement.html
+
+The collective's formal statement on the CA compromise: what happened, what it means for a consumer who
+holds an eMudhra-issued certificate or signed document, and what we asked for.
+
+## Open letter to RBI and MeitY — https://cyber.cashlessconsumer.in/pages/emudhra/letter.html
+
+Open letter on CA supervision: the eight guessable intermediates, the audit trail that should have
+caught them, and the specific supervisory actions requested of the RBI and MeitY.
+
+## Public-audit campaign — https://cyber.cashlessconsumer.in/pages/emudhra/campaign.html
+
+Campaign page for independent verification of the CA's certificate estate, with the invitation and the
+method for auditors and researchers to reproduce the finding.
+
+## Data files
+
+- https://cyber.cashlessconsumer.in/data/toll-plazas-ihmcl-aug2025.csv — 1,129 IHMCL-listed toll plazas (Aug 2025): NETC code, name, state, district, section, NH, PIU/RO.
+- https://cyber.cashlessconsumer.in/data/plaza-master-2026-07.csv — 2,038 plazas (Jul 2026): plaza code, name, concession type, plaza/sub type, state, city, concessionaire, coordinates.
+- https://cyber.cashlessconsumer.in/data/tis-plazas-2022-snapshot.csv — 782 plazas with 2022 TIS IDs, operator, project type and per-class single-trip rates.
+- https://zo.pub/cashlessconsumer/fastagscam-open-data — FASTag shadow-software dataset (receipts, plaza list, method notes).

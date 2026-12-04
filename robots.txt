@@ -1,5 +1,12 @@
-# cyber.cashlessconsumer.in
+# https://cyber.cashlessconsumer.in
+# All research pages are public and crawlable. Only build artifacts are excluded.
+
 User-agent: *
 Allow: /
+Disallow: /video-tnrdpr/
+
+# Structured summary for language models
+# llms.txt: https://cyber.cashlessconsumer.in/llms.txt
+# Full page summaries: https://cyber.cashlessconsumer.in/llms-full.txt
 
 Sitemap: https://cyber.cashlessconsumer.in/sitemap.xml

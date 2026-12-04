@@ -30,28 +30,30 @@
   <div class="inner">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true">◆</span> cyber<span class="tld">.cashlessconsumer.in</span></a>
         <nav class="links" id="primary-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
+      <a href="index.html" aria-current="page">Home</a>
       <div class="menu">
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-work">Our work <span class="caret" aria-hidden="true">▾</span></button>
         <div class="submenu" id="menu-work">
-          <a href="pages/fastag-bypass.html">Shadow Toll</a>
           <a href="pages/bank-in-report.html">.bank.in Audit</a>
+          <a href="pages/fastag-bypass.html">Shadow Toll</a>
+          <a href="pages/toll-shadow-apps.html">Shadow Toll · report</a>
           <a href="pages/npci-cl.html">UPI Common Library</a>
           <a href="pages/sharepoint-structural-gaps.html">SharePoint</a>
           <a href="pages/cert-in-dotenv.html">CERT-In · .env</a>
-        <a href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener">India PKI Watch</a>
+          <a href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener">India PKI Watch</a>
         </div>
       </div>
       <div class="menu">
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-verify">Our verifications <span class="caret" aria-hidden="true">▾</span></button>
         <div class="submenu" id="menu-verify">
-          <a href="pages/tn-rdpr-sna.html">TN RDPR · SNA</a>
-          
-          <a href="pages/breaches.html">Breaches</a>
+          <a href="pages/breaches.html">All verifications</a>
           <a href="pages/netc-shadowcloud.html">NETC · FASTag</a>
+          <a href="pages/tn-rdpr-sna.html">TN RDPR · SNA</a>
           <a href="pages/cbi-sfms.html">CBI · SFMS</a>
           <a href="pages/emudhra.html">eMudhra CA</a>
           <a href="pages/poshan-abha-fraud.html">Poshan · ABHA</a>
+          <a href="pages/bob-breach.html">Bank of Baroda</a>
+          <a href="pages/dodo-breach.html">Dodo · DireWolf</a>
         </div>
       </div>
       <a href="pages/incidents.html">Incidents</a>
@@ -270,6 +272,42 @@
       </div>
     </div>
   </section>
+
+  <section class="block" id="faq">
+    <div class="inner">
+      <p class="kicker">About this site</p>
+      <h2>Four questions people actually ask</h2>
+      <details class="faq" open>
+        <summary>Who runs this site?</summary>
+        <p>CashlessConsumer, an independent consumer collective working on digital payments and digital public
+        infrastructure in India. The work is done with human-supervised AI agents on a self-hosted machine, and each page
+        names its agentic provenance. This site is not affiliated with RBI, NPCI, NHAI, IHMCL or CERT-In, and we never
+        claim CERT-In empanelment.</p>
+      </details>
+      <details class="faq">
+        <summary>Do you hack banks or government systems?</summary>
+        <p>No. The method is read-only: ordinary GET and HEAD requests, TLS handshakes, robots.txt and
+        well-known-path checks, and metadata analysis of documents that are already public. No authentication is bypassed,
+        no data is taken, no consumer PII is republished. Anything above that requires a written scope, and the scope is
+        published with the finding.</p>
+      </details>
+      <details class="faq">
+        <summary>How is a breach claim verified here?</summary>
+        <p>Each claim gets a level on a claimbook scale from L0 (unsupported assertion) to L5, and every
+        element is marked confirmed, inferred or not tested with the test rung named. Corroboration comes from primary
+        documents — gazette notifications, regulator circulars, court orders, annual reports, official specifications — and
+        from two independent reproductions where a technical claim is made. A leak-site listing alone is never treated as
+        evidence of a breach.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I reuse the data and findings?</summary>
+        <p>The datasets are published openly — the toll-plaza registry CSVs and the FASTag
+        shadow-software dataset — so journalists, researchers and regulators can check our arithmetic. Cite the page and
+        the dated source: the analysis is ours, the underlying records belong to the agencies that produced them. Personal
+        data of individuals is never included.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -280,31 +318,162 @@
       <a href="https://x.com/logic" target="_blank" rel="noopener">@logic</a>
       <a href="pages/about.html">Method & Ethics</a>
     </div>
-    <span class="f-note">All probes read-only · No PII published · Human-supervised agentic work</span>
+    <span class="f-note">All probes read-only · No PII published · Human-supervised agentic work · Reviewed 2026-12-04</span>
   </div>
 </footer>
 
-<script type="application/ld+json">
+<script type="application/ld+json" data-seo="graph">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "cyber.cashlessconsumer.in",
-  "alternateName": "CashlessConsumer Security Investigations",
-  "url": "https://cyber.cashlessconsumer.in/",
-  "publisher": { "@type": "Organization", "name": "CashlessConsumer", "url": "https://cashlessconsumer.in/" },
-  "hasPart": [
-    { "@type": "WebPage", "name": "The FASTag bypass", "url": "https://cyber.cashlessconsumer.in/pages/fastag-bypass.html" },
-    { "@type": "WebPage", "name": ".bank.in security audit", "url": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html" },
-    { "@type": "WebPage", "name": "NETC / FASTag claim verification", "url": "https://cyber.cashlessconsumer.in/pages/netc-shadowcloud.html" },
-    { "@type": "WebPage", "name": "Ransomware &amp; leak-claim verification", "url": "https://cyber.cashlessconsumer.in/pages/breaches.html" },
-    { "@type": "WebPage", "name": "TN RDPR SNA heist — open investigation", "url": "https://cyber.cashlessconsumer.in/pages/tn-rdpr-sna.html" },
-    { "@type": "WebPage", "name": "CBI · SFMS incident verified", "url": "https://cyber.cashlessconsumer.in/pages/cbi-sfms.html" },
-    { "@type": "WebPage", "name": "Poshan Tracker to ABHA welfare fraud", "url": "https://cyber.cashlessconsumer.in/pages/poshan-abha-fraud.html" },
-    { "@type": "WebPage", "name": "SharePoint, structurally quiet", "url": "https://cyber.cashlessconsumer.in/pages/sharepoint-structural-gaps.html" },
-    { "@type": "WebPage", "name": "eMudhra CA compromise", "url": "https://cyber.cashlessconsumer.in/pages/emudhra.html" },
-    { "@type": "WebPage", "name": "The invisible UPI library", "url": "https://cyber.cashlessconsumer.in/pages/npci-cl.html" },
-    { "@type": "WebPage", "name": "CERT-In · .env exposures", "url": "https://cyber.cashlessconsumer.in/pages/cert-in-dotenv.html" },
-    { "@type": "WebPage", "name": "Method &amp; Ethics", "url": "https://cyber.cashlessconsumer.in/pages/about.html" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cyber.cashlessconsumer.in/#org",
+      "name": "CashlessConsumer",
+      "url": "https://cashlessconsumer.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cyber.cashlessconsumer.in/images/og.png"
+      },
+      "description": "Independent Indian consumer collective working on digital payments, fintech and digital public infrastructure."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cyber.cashlessconsumer.in/#site",
+      "name": "cyber.cashlessconsumer.in",
+      "alternateName": "CashlessConsumer Security Investigations",
+      "url": "https://cyber.cashlessconsumer.in/",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://cyber.cashlessconsumer.in/#org"
+      },
+      "about": [
+        "Financial-sector cyber security",
+        "Digital payments infrastructure",
+        "Responsible disclosure",
+        "Breach-claim verification"
+      ],
+      "hasPart": [
+        {
+          "@type": "Article",
+          "name": "The .bank.in security audit",
+          "url": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html"
+        },
+        {
+          "@type": "Article",
+          "name": "CERT-In .env exposures",
+          "url": "https://cyber.cashlessconsumer.in/pages/cert-in-dotenv.html"
+        },
+        {
+          "@type": "Article",
+          "name": "SharePoint, structurally quiet",
+          "url": "https://cyber.cashlessconsumer.in/pages/sharepoint-structural-gaps.html"
+        },
+        {
+          "@type": "Article",
+          "name": "The invisible UPI library",
+          "url": "https://cyber.cashlessconsumer.in/pages/npci-cl.html"
+        },
+        {
+          "@type": "Article",
+          "name": "The FASTag bypass",
+          "url": "https://cyber.cashlessconsumer.in/pages/fastag-bypass.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Shadow Toll report",
+          "url": "https://cyber.cashlessconsumer.in/pages/toll-shadow-apps.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Operation ShadowCloud and India's NETC asset",
+          "url": "https://cyber.cashlessconsumer.in/pages/netc-shadowcloud.html"
+        },
+        {
+          "@type": "Article",
+          "name": "India banking and fintech cyber incident ledger",
+          "url": "https://cyber.cashlessconsumer.in/pages/incidents.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Ransomware and leak-claim verification index",
+          "url": "https://cyber.cashlessconsumer.in/pages/breaches.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Bank of Baroda breach",
+          "url": "https://cyber.cashlessconsumer.in/pages/bob-breach.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Dodo Payments breach",
+          "url": "https://cyber.cashlessconsumer.in/pages/dodo-breach.html"
+        },
+        {
+          "@type": "Article",
+          "name": "CBI SFMS incident",
+          "url": "https://cyber.cashlessconsumer.in/pages/cbi-sfms.html"
+        },
+        {
+          "@type": "Article",
+          "name": "TN RDPR SNA heist",
+          "url": "https://cyber.cashlessconsumer.in/pages/tn-rdpr-sna.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Poshan Tracker to ABHA welfare fraud",
+          "url": "https://cyber.cashlessconsumer.in/pages/poshan-abha-fraud.html"
+        },
+        {
+          "@type": "Article",
+          "name": "eMudhra CA compromise",
+          "url": "https://cyber.cashlessconsumer.in/pages/emudhra.html"
+        },
+        {
+          "@type": "Article",
+          "name": "Method and ethics",
+          "url": "https://cyber.cashlessconsumer.in/pages/about.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cyber.cashlessconsumer.in/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who runs this site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CashlessConsumer, an independent consumer collective working on digital payments and digital public infrastructure in India. The work is done with human-supervised AI agents on a self-hosted machine, and each page names its agentic provenance. The site is not affiliated with RBI, NPCI, NHAI, IHMCL or CERT-In, and CashlessConsumer does not claim CERT-In empanelment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you hack banks or government systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The method is read-only: ordinary GET and HEAD requests, TLS handshakes, robots.txt and well-known-path checks, and metadata analysis of documents that are already public. No authentication is bypassed, no data is taken, and no consumer PII is republished. Anything above that requires a written scope, published with the finding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a breach claim verified here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each claim gets a level on a claimbook scale from L0 (unsupported assertion) to L5, and every element is marked confirmed, inferred or not tested with the test rung named. Corroboration comes from primary documents such as gazette notifications, regulator circulars, court orders, annual reports and official specifications, and from two independent reproductions where a technical claim is made. A leak-site listing alone is never treated as evidence of a breach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reuse the data and findings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The datasets are published openly, including the toll-plaza registry CSVs and the FASTag shadow-software dataset, so journalists, researchers and regulators can check the arithmetic. Cite the page and the dated source: the analysis is CashlessConsumer's, the underlying records belong to the agencies that produced them. Personal data of individuals is never included."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
