@@ -117,6 +117,18 @@ settlement account via the SFMS messaging network, 15–17 October 2026, ₹13.9
 subsidiary that runs SFMS — denies compromise. The page separates corroborated facts (the transfers,
 the complaint, the amounts) from disputed ones (the intrusion vector) and scores each claim.
 
+## Kotak on the MeduzaLocker leak site — https://cyber.cashlessconsumer.in/pages/kotak-medusalocker.html
+
+On 6 December 2026 the MeduzaLocker leak site listed "Kotak" (domain kotak.com) claiming 474 extracted
+emails, with no ransom figure and no data size. Read directly over Tor on 8 December: the listing sits in
+DEMO ACCESS — "showing up to 10 files per folder", "Showing 10 of 99 sheets" — and every sampled filename
+is an import/export compliance document (self-inspection reports, M1 forms, Chrome VI test reports, bills
+of lading, air waybills, purchase-order references). The page tabulates the claimbook levels (listing L1
+captured and hashed; "bank systems breached" not established), the three earlier claims against the Kotak
+name (Clop/Kotak Life 2023, Kotak Securities ~600k-record sale Aug 2026, a 13M-record multi-bank dataset),
+Hudson Rock's kotak.com infostealer counts as exposure context rather than proof, and what a Kotak
+customer should do. No probe of any kotak.com system; no PII republished.
+
 ## Poshan Tracker → ABHA welfare fraud — https://cyber.cashlessconsumer.in/pages/poshan-abha-fraud.html
 
 Pregnant women in Ahmedabad receive calls quoting their real Poshan Tracker records and ₹12,000
