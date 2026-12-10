@@ -37,12 +37,12 @@
   </url>
   <url>
     <loc>https://cyber.cashlessconsumer.in/pages/incidents.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://cyber.cashlessconsumer.in/pages/breaches.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -74,7 +74,13 @@
     <loc>https://cyber.cashlessconsumer.in/pages/cbi-sfms.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
-  </url>  <url>
+  </url>
+  <url>
+    <loc>https://cyber.cashlessconsumer.in/pages/sbi-evilmarkhors-deface.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://cyber.cashlessconsumer.in/pages/kotak-medusalocker.html</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>

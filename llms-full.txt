@@ -128,6 +128,18 @@ captured and hashed; "bank systems breached" not established), the three earlier
 name (Clop/Kotak Life 2023, Kotak Securities ~600k-record sale Aug 2026, a 13M-record multi-bank dataset),
 Hudson Rock's kotak.com infostealer counts as exposure context rather than proof, and what a Kotak
 customer should do. No probe of any kotak.com system; no PII republished.
+## SBI homepage defaced by Evil Markhors — https://cyber.cashlessconsumer.in/pages/sbi-evilmarkhors-deface.html
+
+On 7 December 2026 the hacktivist group Evil Markhors defaced home.sbi.bank.in with a red-on-black
+"REDLINE — STOP FUNDING TERRORISM" page (SSG Commandos side-rails, an embedded YouTube video,
+video ID dZA-jw69F8Y). SBI called the claim "false and misleading"; an Internet Archive capture
+at 19:37:53 UTC on 7 Dec preserves the defacement (9,294 bytes as replayed) while captures on
+9 Dec show the restored site (~400 KB) — the archive contradicts the denial. What is NOT
+evidenced: any database access, customer-data exposure or deeper server compromise. The group's
+follow-on claim of defacing Kerala Grameena Bank's kiosk.kgb.bank.in (9 Dec) is claim-level only:
+the host was confirmed unreachable on TCP 443/80 from two vantages while the bank's apex domain
+served normally, but no defacement evidence exists anywhere. Consumer guidance, group profile,
+and the October 2026 SBI dark-web incident in context.
 
 ## Poshan Tracker → ABHA welfare fraud — https://cyber.cashlessconsumer.in/pages/poshan-abha-fraud.html
 
