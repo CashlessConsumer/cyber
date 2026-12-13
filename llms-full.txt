@@ -128,7 +128,11 @@ captured and hashed; "bank systems breached" not established), the three earlier
 name (Clop/Kotak Life 2023, Kotak Securities ~600k-record sale Aug 2026, a 13M-record multi-bank dataset),
 Hudson Rock's kotak.com infostealer counts as exposure context rather than proof, and what a Kotak
 customer should do. No probe of any kotak.com system; no PII republished.
-## SBI homepage defaced by Evil Markhors — https://cyber.cashlessconsumer.in/pages/sbi-evilmarkhors-deface.html
+## PNB banking alerts via Truecaller (Tanla / Karix / ValueFirst) — https://cyber.cashlessconsumer.in/pages/pnb-truecaller-tanla.html
+
+Whistleblower alleges PNB's ₹176-crore transactional SMS alerts were delivered through Truecaller Business Chat instead of carrier SMS without prior approval (ET/Mint, 12 Dec 2026). Unit economics: ₹176 cr implies ~4.3–4.5 paise/SMS against a 7.5-paise regulated floor (5p termination + 2.5p DLT scrubbing), cross-checked against PNB's own 2026 RFP volume table (5.40 cr/day). Tanla is Truecaller's India master distributor since Feb 2024. Independent corroboration: The Ken (Jun 2024) reported a PNB credit-card holder whose alerts arrived only in Truecaller. Status: phenomenon confirmed as reported; 2022 RFP clause text, channel-split volumes and billing not tested. Source pack: CyberOpsec/data/pnb-truecaller-2026-12-12/.
+
+## SBI homepage defaced by Evil Markhors — https://cyber.cashlessconsumer.in/pages/sbi-evilmarkhors-deface.html## SBI homepage defaced by Evil Markhors — https://cyber.cashlessconsumer.in/pages/sbi-evilmarkhors-deface.html
 
 On 7 December 2026 the hacktivist group Evil Markhors defaced home.sbi.bank.in with a red-on-black
 "REDLINE — STOP FUNDING TERRORISM" page (SSG Commandos side-rails, an embedded YouTube video,

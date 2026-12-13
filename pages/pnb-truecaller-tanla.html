@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="CashlessConsumer · CyberOpsec">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNB banking alerts via Truecaller (Tanla / Karix / ValueFirst) — verification · cyber.cashlessconsumer.in</title>
+<meta name="description" content="A whistleblower alleges Tanla subsidiaries Karix and ValueFirst delivered PNB's ₹176-crore transactional SMS alerts through Truecaller Business Chat instead of carrier SMS, without prior approval. We checked the tender arithmetic, the RBI alert rules, the vendors' own disclosures, and an independent June 2024 handset report naming a PNB card. Routing itself: not tested.">
+<meta name="theme-color" content="#0a0e0a">
+<link rel="canonical" href="https://cyber.cashlessconsumer.in/pages/pnb-truecaller-tanla.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="CashlessConsumer">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PNB alerts via Truecaller? The ₹176-crore SMS claim, checked">
+<meta property="og:description" content="A whistleblower alleges PNB's transactional alerts were delivered through Truecaller Business Chat instead of carrier SMS. The price only works off-channel; a June 2024 report independently saw PNB alerts land only in Truecaller. The routing itself remains not tested.">
+<meta property="og:url" content="https://cyber.cashlessconsumer.in/pages/pnb-truecaller-tanla.html">
+<meta property="og:image" content="https://cyber.cashlessconsumer.in/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PNB banking alerts via Truecaller — verification by CashlessConsumer CyberOpsec">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@logic">
+<meta name="twitter:title" content="PNB alerts via Truecaller? The ₹176-crore SMS claim, checked">
+<meta name="twitter:description" content="The price only works off-channel; a June 2024 report independently saw PNB alerts land only in Truecaller. The routing itself remains not tested.">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">◆</span> cyber<span class="tld">.cashlessconsumer.in</span></a>
+        <nav class="links" id="primary-nav" aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-work">Our work <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="submenu" id="menu-work">
+          <a href="bank-in-report.html">.bank.in Audit</a>
+          <a href="fastag-bypass.html">Shadow Toll</a>
+          <a href="toll-shadow-apps.html">Shadow Toll · report</a>
+          <a href="npci-cl.html">UPI Common Library</a>
+          <a href="sharepoint-structural-gaps.html">SharePoint</a>
+          <a href="cert-in-dotenv.html">CERT-In · .env</a>
+          <a href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener">India PKI Watch</a>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-verify">Our verifications <span class="caret" aria-hidden="true">▾</span></button>
+        <div class="submenu" id="menu-verify">
+          <a href="breaches.html">All verifications</a>
+          <a href="sbi-evilmarkhors-deface.html">SBI · Evil Markhors</a>
+          <a href="netc-shadowcloud.html">NETC · FASTag</a>
+          <a href="tn-rdpr-sna.html">TN RDPR · SNA</a>
+          <a href="cbi-sfms.html">CBI · SFMS</a>
+          <a href="emudhra.html">eMudhra CA</a>
+          <a href="poshan-abha-fraud.html">Poshan · ABHA</a>
+          <a href="bob-breach.html">Bank of Baroda</a>
+          <a href="dodo-breach.html">Dodo · DireWolf</a>
+          <a href="kotak-medusalocker.html">Kotak · MeduzaLocker</a>
+          <a href="pnb-truecaller-tanla.html" aria-current="page">PNB · Truecaller</a>
+        </div>
+      </div>
+      <a href="incidents.html">Incidents</a>
+      <a href="about.html">Method &amp; Ethics</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+  </div>
+</header>
+
+<details class="disclosure">
+  <summary>
+    <div class="inner">
+      <span class="ai-badge">Agentic work</span> We use standard / unablated GLM 5.3 Flash / DeepSeek 4.1 Flash with Zero Data Retention for our work <span class="dblink"><span class="chev" aria-hidden="true">▸</span> what this means</span>
+    </div>
+  </summary>
+  <div class="d-body">
+    <div class="inner">
+      <p>Everything on this site is <b>agentic cyber work</b>: AI agents running on
+      <b>Zo Computer</b> plan the probes, execute read-only scans, analyse the results and
+      draft the findings — using <b>standard / unablated GLM 5.3 Flash and DeepSeek 4.1 Flash</b>, run with <b>Zero Data Retention</b>. A human steers and monitors
+      every stage. No scan runs, no finding is disclosed and no text is published without human
+      review and sign-off.</p>
+      <p>The machine does the legwork at speed and scale; the intent, the ethics and the
+      accountability are human.</p>
+    </div>
+  </div>
+</details>
+
+<main id="main">
+  <section class="hero">
+    <div class="inner">
+      <span class="kicker">🛡️ Claim verification · PNB / Tanla / Truecaller</span>
+      <h1>Your PNB alert may never have been an SMS</h1>
+      <p class="lede">
+        On 12 Dec 2026, Economic Times reported a whistleblower complaint: Tanla subsidiaries
+        <strong>Karix Mobile</strong> and <strong>ValueFirst Digital Media</strong> allegedly delivered Punjab National Bank's
+        transactional alerts through <strong>Truecaller Business Chat</strong> — a Swedish IP messaging app — instead of carrier SMS,
+        under a <strong>₹176-crore</strong> contract and <strong>without the prior approval</strong> the tender reportedly requires.
+        We checked the claim against primary documents, the vendors' own disclosures, and an independent report from June 2024.
+      </p>
+      <div class="cta-row">
+        <a class="cta primary" href="#verdict">Read the verdict</a>
+        <a class="cta ghost" href="#evidence">Evidence ledger</a>
+      </div>
+      <ul class="trust-row" aria-label="Verification status">
+        <li>Routing itself: <strong>not tested</strong></li>
+        <li>Independent 2024 PNB specimen: <strong>confirmed</strong> as reported</li>
+        <li>No system probed · no customer alert inspected</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="verdict">
+    <div class="inner">
+      <p class="kicker">Verdict</p>
+      <h2>Credible and structurally corroborated — not proven at delivery-log level</h2>
+      <p>
+        The alleged channel substitution is highly plausible: Tanla really is Truecaller's India master distributor for
+        business messaging, and a ₹176-crore bid only prices out <strong>below the ~7-paise carrier-SMS floor</strong> — the same
+        volume on carrier SMS costs ₹285 crore or more. An independent June 2024 report (The Ken) describes a PNB credit-card
+        holder whose transaction alerts arrived <strong>only in Truecaller</strong>, never in the SMS inbox. But the routing itself
+        remains a whistleblower allegation: PNB, Karix, DoT and TRAI had not responded at time of reporting, and no delivery
+        logs, invoices or work-order amendments are public. <strong>Until PNB produces its file, the fair label is
+        “allegation with strong circumstantial corroboration.”</strong>
+      </p>
+      <div class="grid3">
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">✉️</span><span class="tag tag-red">the claim</span></div>
+          <h3>Alerts routed off carrier SMS</h3>
+          <p>Bulk transactional alerts (UPI credits, debits, balances) allegedly delivered via Truecaller Business Chat instead of the mandatory carrier channel, without prior approval — and possibly billed as SMS.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">🧮</span><span class="tag tag-amber">the arithmetic</span></div>
+          <h3>₹176 cr ≈ 4.3p, floor ≈ 7.5p</h3>
+          <p>At PNB's own stated volume (5.40 crore SMS/day), the contract price implies ~4.5 paise per message against a regulated 7.5-paise floor — a shortfall of roughly ₹100–120 crore over the term.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">📱</span><span class="tag tag-red">independent specimen</span></div>
+          <h3>Seen on a handset in June 2024</h3>
+          <p>The Ken interviewed a PNB credit-card holder whose alerts landed only in Truecaller despite SMS being the default app — 30 months before this complaint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="inner">
+      <p class="kicker">What happened</p>
+      <h2>The contract, the specimen, the silence</h2>
+      <p>
+        PNB awarded its transactional/banking SMS contract to <strong>Karix Mobile (L1, ~₹176 crore)</strong> with
+        <strong>ValueFirst as L2, fulfilling ~40% of the work order allocated in late 2022</strong>; Bharti Airtel and Route Mobile
+        also qualified technically. Tanla acquired ValueFirst from Twilio in June 2023 ($42 million all-cash), making both
+        vendors Tanla subsidiaries.
+      </p>
+      <p>
+        A whistleblower filed separate complaints with DoT, TRAI and PNB alleging the two vendors delivered PNB's bulk
+        transactional alerts through Truecaller Business Chat instead of carrier SMS, without prior approval. Her specimen:
+        a UPI-credit alert that arrived in a PNB-branded Truecaller conversation and <strong>was not delivered to her SMS inbox</strong>.
+        The procurement condition, as reported: the RFP allows OTT capacity for Meta's WhatsApp as a qualifying criterion,
+        but any other third-party IP app requires prior permission.
+      </p>
+      <p>
+        Truecaller said it deals only with its CPaaS partners and is “not privy to the enterprises that our CPaaS partners
+        sign up, nor to those terms.” Queries to Karix, PNB, DoT and TRAI drew no response by publication — and, as of this
+        page (13 Dec 2026), no company clarification had appeared beyond that line. Both vendors are, however, on record
+        selling the very pipe described: since 2022, and as master distributor from 27 Feb 2024, Tanla opens Truecaller
+        Business Messaging to enterprises, marketed on “lower costs, faster deliveries … unlike traditional SMS.”
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="inner">
+      <p class="kicker">Why the price matters</p>
+      <h2>The bid only works off-channel</h2>
+      <p>
+        Carrier bulk SMS has a regulated cost stack: a 5-paise transactional termination charge (TRAI, 2013) plus 2.5 paise
+        of DLT scrubbing per submitted message (from Sep 2020) — <strong>7.5 paise before any aggregator margin</strong>, charged
+        whether delivered or not. PNB's own current tender (GeM GEM/2026/B/7564014) states the volume: 5.40 crore SMS/day,
+        i.e. 39.4 billion messages over a two-year TCO — within 3% of the volume the ET ₹285-crore figure implies.
+      </p>
+      <div class="table-wrap" role="region" aria-label="Unit-price comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Basis</th><th scope="col">Volume (2 yr)</th><th scope="col">At 7.0p</th><th scope="col">At 7.5p floor</th><th scope="col">₹176 cr implies</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PNB's own RFP TCO table (5.40 cr/day × 730)</td><td>39.4 bn SMS</td><td>₹276 cr</td><td>₹296 cr</td><td><strong>4.46 paise</strong></td></tr>
+            <tr><td>ET's framing (₹285 cr at 7p)</td><td>40.7 bn SMS</td><td>₹285 cr</td><td>—</td><td><strong>4.32 paise</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Volume ceiling: even routing 5–10% of PNB's ~19.7 bn alerts/year through Truecaller is 1–2 bn messages a year —
+        5–11% of Truecaller's entire global business-messaging volume, visible in its quarterly numbers to anyone who
+        could decompose them. Reach ceiling: Business Chat cannot reach feature-phone or offline customers at all, so
+        100% diversion is technically implausible; any diversion is bounded by Truecaller's install base inside PNB's
+        ~18.5 crore customers, which is not public.
+      </p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="inner">
+      <p class="kicker">What the rules require</p>
+      <h2>SMS was mandatory; apps were an addition, never a substitute</h2>
+      <ul>
+        <li><strong>RBI, Jul 2017</strong> (operative through the alleged period): “The SMS alerts shall mandatorily be sent to the customers, while email alerts may be sent, wherever registered.” Delivering a transaction alert <em>only</em> to an app sat outside this text for the whole 2022–2026 window.</li>
+        <li><strong>RBI Third Amendment Directions, Jun 2026</strong> (from 1 Jan 2027): SMS mandatory above ₹500; “in addition to any other form of alerts, e.g., in-app / push notifications, instant messaging, etc.” Even the newest rule treats app messaging as an <em>addition</em> — and names it only from next month.</li>
+        <li><strong>PNB's own current tender</strong> (2026 RFP, retrieved in full) covers SMS, missed-call and voice only — the words WhatsApp, Truecaller, OTT and “IP messaging” do not appear — and puts DLT/scrubbing costs on the vendor.</li>
+        <li><strong>Truecaller's own words:</strong> Business Chat “is not an SMS”; only a verified business that already has your number can reach you. A user who never gave PNB permission to use Truecaller has described exactly this friction in print (Jun 2024).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="osint">
+    <div class="inner">
+      <p class="kicker">Alternate OSINT evidence</p>
+      <h2>Independent of the whistleblower: a June 2024 handset report</h2>
+      <p>
+        The strongest evidence independent of the ET reporting is older than the complaint. The Ken's Ka-Ching! (13 Jun 2024)
+        reported bank transaction alerts landing <strong>only</strong> in Truecaller's inbox, never in the default SMS app. Its named
+        specimen — a 37-year-old Hyderabad engineer — <strong>owns a Punjab National Bank credit card</strong> and asked: “How does
+        PNB know that I have Truecaller on my phone? My default messaging app is set to SMS. So who gave my bank the
+        permission to send the message through Truecaller?”
+      </p>
+      <p>
+        Forum reports show the pattern is not PNB-only: an Axis Bank customer reports transaction SMS appearing only in
+        Truecaller Business Chat (“it clearly says business chat”), with replies noting multiple banks use the channel.
+        ValueFirst markets Truecaller Business Messaging for “Banking and Financial Services: Alerts for transactions,
+        account updates…” with “Cost Efficiency” as a selling point, and a public company profile lists PNB among
+        ValueFirst's named enterprise customers. Capability and relationship — not routing proof for this contract.
+      </p>
+      <div class="table-wrap" role="region" aria-label="Status after the OSINT pass" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Element</th><th scope="col">Status</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            <tr><td>June 2024 phenomenon — PNB alerts arrived only in Truecaller</td><td><strong>confirmed</strong> (as reported)</td><td>The Ken, 13 Jun 2024, named PNB-card specimen</td></tr>
+            <tr><td>Truecaller as a bank-alert channel generally (e.g. Axis)</td><td><strong>inferred</strong></td><td>Forum-grade user reports</td></tr>
+            <tr><td>2022 RFP clause text (WhatsApp allowed; other IP apps need approval)</td><td><strong>not tested</strong></td><td>Document indexed on PNB e-tender (tokens 18076/18077/18170) but unreachable from two vantages; no Wayback capture</td></tr>
+            <tr><td>Channel-split volumes &amp; per-message billing</td><td><strong>not tested</strong></td><td>No delivery logs or invoices are public</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="inner">
+      <p class="kicker">Who could be harmed</p>
+      <h2>Impacts, in order</h2>
+      <h3>Consumers — PNB account holders</h3>
+      <ul>
+        <li><strong>Banking activity disclosed to a third-party foreign app.</strong> Transaction content, phone number, timing and read receipts processed by a Swedish platform the customer never chose for banking. Under the DPDP Act, PNB remains data fiduciary for data its sub-processor touches — an unauthorised sub-processor is a breach regardless of whether a leak occurred.</li>
+        <li><strong>Reliability downgrade.</strong> App-chat alerts need the app installed plus mobile data; carrier SMS works on any handset. Worst case: customers missed alerts they were charged for.</li>
+        <li><strong>Phishing normalisation.</strong> Training customers to accept bank alerts inside a third-party app teaches exactly the habit fraudsters exploit.</li>
+      </ul>
+      <h3>PNB and public money</h3>
+      <ul>
+        <li>Contract/procurement exposure and RBI outsourcing-governance failure (prior approval required for sub-contracting, prime vendor fully liable); billing integrity if app deliveries were invoiced as SMS.</li>
+        <li>Diverted traffic earns no termination or DLT-scrubbing charges and shrinks operators' AGR — the exchequer loses twice.</li>
+        <li>Honest bidders: Airtel and Route Mobile qualified technically. If they priced real carrier SMS against a rival pricing an IP app, L1 was decided on a channel the RFP didn't permit — rewarding the next bidder for doing the same.</li>
+      </ul>
+      <p class="small muted">
+        What this is not (yet): no evidence of a data breach, interception, or customer loss from Truecaller itself, and no
+        allegation that Truecaller misused content. The harm case is unauthorised disclosure-by-routing, billing, and
+        oversight arbitrage — not hacking.
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="evidence">
+    <div class="inner">
+      <p class="kicker">Evidence ledger</p>
+      <h2>Every claim, marked</h2>
+      <p class="small muted">Each row is labelled <strong>confirmed</strong>, <strong>inferred</strong> or <strong>not tested</strong> — the same discipline used across this site. Local source pack with SHA-256 hashes: <span class="mono">CyberOpsec/data/pnb-truecaller-2026-12-12/</span> (review: <span class="mono">CyberOpsec/reviews/2026-12-12-pnb-truecaller-tanla-sms-review.md</span>).</p>
+      <div class="table-wrap" role="region" aria-label="Evidence ledger table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">#</th><th scope="col">Claim / observation</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>E1</td><td>ET published the allegation 12 Dec 2026, 16:43 IST; Mint carried the same reporting; X amplification followed</td><td>@EconomicTimes; ET; Mint</td><td><strong>confirmed</strong> (publication)</td></tr>
+            <tr><td>E2</td><td>Complaints to DoT, TRAI, PNB “seen by ETTelecom”; whistleblower's UPI-credit alert arrived in PNB-branded Truecaller Business Chat, not her SMS inbox</td><td>ET</td><td><strong>confirmed</strong> as reported; specimen <strong>not tested</strong> by us</td></tr>
+            <tr><td>E3</td><td>Contract: Karix L1 ₹176 cr; ValueFirst L2 ~40% of work order, late 2022; Airtel &amp; Route Mobile technically qualified</td><td>ET, Mint</td><td><strong>confirmed</strong> as reported; underlying file <strong>not retrieved</strong></td></tr>
+            <tr><td>E4</td><td>RFP permits WhatsApp OTT as qualifying criterion; other IP apps need prior permission</td><td>ET paraphrase</td><td><strong>inferred</strong> — clause text not read</td></tr>
+            <tr><td>E5</td><td>Tanla is Truecaller's India business-messaging partner since 2022; master distributor from 27 Feb 2024, sold on lower cost vs SMS</td><td>Truecaller press release</td><td><strong>confirmed</strong> (primary)</td></tr>
+            <tr><td>E6</td><td>₹176 cr implies ~4.3–4.5p/SMS vs ≥7p carrier floor (7.5p regulated stack); PNB's own volume table agrees within 3%</td><td>ET; TRAI; PNB RFP 2026</td><td><strong>confirmed</strong> arithmetic; <strong>inferred</strong> that the gap requires off-channel delivery</td></tr>
+            <tr><td>E7</td><td>Share of PNB alerts routed via Truecaller, to whom, over what period</td><td>—</td><td><strong>not tested</strong> — no logs/invoices public</td></tr>
+            <tr><td>E8</td><td>Truecaller: “not privy to the enterprises our CPaaS partners sign up, nor to those terms”</td><td>ET, Mint</td><td><strong>confirmed</strong> (on record)</td></tr>
+            <tr><td>E9</td><td>PNB, Karix, DoT, TRAI had not responded at time of reporting</td><td>ET</td><td><strong>confirmed</strong> (12 Dec 2026)</td></tr>
+            <tr><td>E10</td><td>Tanla acquired ValueFirst (India) from Twilio, Jun 2023, $42m all-cash (base)</td><td>ET; Tanla investor presentation</td><td><strong>confirmed</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="inner">
+      <p class="kicker">Trails &amp; falsifiers</p>
+      <h2>What would settle it — and what would kill it</h2>
+      <div class="grid3">
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">🗂️</span><span class="tag">PNB file</span></div>
+          <h3>Work order + amendments</h3>
+          <p>Does any document authorise Truecaller Business Chat? The whistleblower's first ask. Via RTI to PNB's CPIO.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">📊</span><span class="tag">delivery logs</span></div>
+          <h3>Channel-split + invoices</h3>
+          <p>Carrier SMS vs app channel, per month; were app deliveries billed at SMS rates? Her second ask.</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="emoji" aria-hidden="true">🏛️</span><span class="tag">regulator file</span></div>
+          <h3>DoT / TRAI disposal</h3>
+          <p>Any inspection or direction on the complaints. RTI to each authority.</p>
+        </div>
+      </div>
+      <p>
+        <strong>Falsifiers.</strong> Any one ends the matter: (a) an approval authorising app delivery; (b) delivery logs showing
+        all alerts on carrier SMS; (c) invoices at ≥7 paise with matching volumes and no off-channel line; (d) evidence the
+        specimen was PNB's own WhatsApp channel or an in-app notification, misread as Truecaller.
+      </p>
+      <p class="small muted">
+        <strong>Method note.</strong> Passive, claim-level verification only (A0 public-source analysis): no PNB system probed, no
+        customer handset or Truecaller account inspected, no forms submitted. The 2022 PNB e-tender exports timed out with
+        zero bytes from both the sandbox and an Indian-IP vantage, and have no Wayback capture — that unreachability is
+        itself a finding about auditability, not about routing.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="inner">
+      <p class="kicker">If this is you</p>
+      <h2>What consumers can do</h2>
+      <ul>
+        <li>If you received PNB alerts only inside Truecaller and never by SMS, keep the screenshot — it is evidence.</li>
+        <li>Never act on banking instructions inside third-party apps; verify in the bank's own app or by calling the number on your card.</li>
+        <li>Check whether your SMS alerts are actually arriving in your default SMS app; missing alerts are worth a complaint to the bank's grievance cell.</li>
+      </ul>
+      <p class="small muted">
+        <strong>Evidence over opinion. Harms over hype. You decide.</strong> — CyberOpsec review desk.
+        Full threat note: <span class="mono">CyberOpsec/reviews/2026-12-12-pnb-truecaller-tanla-sms-review.md</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <span class="f-brand"><span class="mark" aria-hidden="true">◆</span> cyber<span>.cashlessconsumer.in</span> — independent security research</span>
+    <div class="f-links">
+      <a href="https://cashlessconsumer.in">cashlessconsumer.in</a>
+      <a href="https://x.com/logic" target="_blank" rel="noopener">@logic</a>
+      <a href="about.html">Method &amp; Ethics</a>
+    </div>
+    <span class="f-note">All probes read-only · No PII published · Human-supervised agentic work · Reviewed 2026-12-13</span>
+  </div>
+</footer>
+
+<script type="application/ld+json" data-seo="article">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PNB alerts via Truecaller? The ₹176-crore SMS claim, checked",
+  "description": "A whistleblower alleges Tanla subsidiaries Karix and ValueFirst delivered PNB's ₹176-crore transactional SMS alerts through Truecaller Business Chat instead of carrier SMS, without prior approval. The price only works off-channel; a June 2024 report independently saw PNB alerts land only in Truecaller. The routing itself remains not tested.",
+  "url": "https://cyber.cashlessconsumer.in/pages/pnb-truecaller-tanla.html",
+  "inLanguage": "en-IN",
+  "datePublished": "2026-12-13",
+  "author": {"@type": "Organization", "name": "CashlessConsumer — CyberOpsec", "url": "https://cyber.cashlessconsumer.in/"},
+  "publisher": {"@type": "Organization", "name": "CashlessConsumer", "url": "https://cyber.cashlessconsumer.in/"},
+  "about": ["Punjab National Bank", "Truecaller Business Chat", "Tanla Platforms", "Karix Mobile", "ValueFirst Digital Media", "RBI SMS alert mandate", "TRAI DLT", "India"]
+}
+</script>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
