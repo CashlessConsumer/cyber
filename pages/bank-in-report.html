@@ -5,7 +5,7 @@
 <meta name="author" content="CashlessConsumer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>.bank.in Security Audit — Security Investigations | CashlessConsumer</title>
-<meta name="description" content="Audit of India's .bank.in financial namespace: 4,199 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.">
+<meta name="description" content="Audit of India's .bank.in financial namespace: 17,864 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.">
 <meta name="theme-color" content="#0a0e0a">
 <link rel="canonical" href="https://cyber.cashlessconsumer.in/pages/bank-in-report.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="CashlessConsumer">
 <meta property="og:type" content="article">
 <meta property="og:title" content=".bank.in Security Audit — Security Investigations">
-<meta property="og:description" content="Audit of India's .bank.in financial namespace: 4,199 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.">
+<meta property="og:description" content="Audit of India's .bank.in financial namespace: 17,864 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.">
 <meta property="og:url" content="https://cyber.cashlessconsumer.in/pages/bank-in-report.html">
 <meta property="og:image" content="https://cyber.cashlessconsumer.in/images/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="cyber.cashlessconsumer.in — independent security research by CashlessConsumer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@logic">
-<script type="application/ld+json" data-seo="auto">{"@context": "https://schema.org", "@type": "Article", "headline": ".bank.in Security Audit — Security Investigations | CashlessConsumer", "name": ".bank.in Security Audit — Security Investigations | CashlessConsumer", "description": "Audit of India's .bank.in financial namespace: 4,199 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.", "url": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "name": "cyber.cashlessconsumer.in", "url": "https://cyber.cashlessconsumer.in/"}, "author": {"@type": "Organization", "name": "CashlessConsumer", "url": "https://cashlessconsumer.in", "logo": "https://cyber.cashlessconsumer.in/images/og.png"}, "publisher": {"@type": "Organization", "name": "CashlessConsumer", "url": "https://cashlessconsumer.in", "logo": "https://cyber.cashlessconsumer.in/images/og.png"}, "datePublished": "2026-08-21", "dateModified": "2026-12-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html"}, "image": "https://cyber.cashlessconsumer.in/images/og.png"}</script>
+<script type="application/ld+json" data-seo="auto">{"@context": "https://schema.org", "@type": "Article", "headline": ".bank.in Security Audit — Security Investigations | CashlessConsumer", "name": ".bank.in Security Audit — Security Investigations | CashlessConsumer", "description": "Audit of India's .bank.in financial namespace: 17,864 subdomains probed for DNS, HTTPS and exposure, plus the IDRBT registry investigation.", "url": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "name": "cyber.cashlessconsumer.in", "url": "https://cyber.cashlessconsumer.in/"}, "author": {"@type": "Organization", "name": "CashlessConsumer", "url": "https://cashlessconsumer.in", "logo": "https://cyber.cashlessconsumer.in/images/og.png"}, "publisher": {"@type": "Organization", "name": "CashlessConsumer", "url": "https://cashlessconsumer.in", "logo": "https://cyber.cashlessconsumer.in/images/og.png"}, "datePublished": "2026-08-21", "dateModified": "2026-12-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html"}, "image": "https://cyber.cashlessconsumer.in/images/og.png"}</script>
 <script type="application/ld+json" data-seo="auto">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cyber.cashlessconsumer.in/"}, {"@type": "ListItem", "position": 2, "name": ".bank.in Security Audit", "item": "https://cyber.cashlessconsumer.in/pages/bank-in-report.html"}]}</script>
 </head>
 <body>
@@ -132,14 +132,14 @@
     <div class="inner prose">
 
       <h2>The namespace, measured</h2>
-      <p>Live probes run daily via GitHub Actions. Current master snapshot (all six namespaces):</p>
+      <p>Live probes run daily via GitHub Actions. Snapshot of 2026-12-16 for <span class="mono">.bank.in</span>; the other five namespaces are from the 2026-06-09 audit scan:</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="The namespace, measured (table, scrolls horizontally)">
         <table>
           <thead>
             <tr><th scope="col">Namespace</th><th scope="col">Probed</th><th scope="col">Resolves</th><th scope="col">HTTP 200</th><th scope="col">Verdict</th></tr>
           </thead>
           <tbody>
-            <tr><td class="mono">*.bank.in</td><td>4,199</td><td>1,680</td><td>941</td><td>Real RBI bank deployments</td></tr>
+            <tr><td class="mono">*.bank.in</td><td>17,864</td><td>4,517</td><td>2,284</td><td>Real RBI bank deployments — census 18,090 hosts / 1,609 banks (2026-12-16)</td></tr>
             <tr><td class="mono">*.fin.in</td><td>376</td><td>0</td><td>0</td><td>Zone exists, no deployments</td></tr>
             <tr><td class="mono">*.insurance.in</td><td>376</td><td>0</td><td>0</td><td>Zone exists, parked apex</td></tr>
             <tr><td class="mono">*.nbfc.in</td><td>376</td><td>1</td><td>0</td><td>Single catch-all; not meaningful</td></tr>
@@ -180,25 +180,9 @@
         <li><span class="mono">capital.bank</span>, <span class="mono">csb.bank</span>, <span class="mono">sbm.bank</span> → genuine Indian deployments</li>
       </ul>
 
-      <h2>TLS certificate landscape (from CT logs)</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="TLS certificate landscape (from CT logs) (table, scrolls horizontally)">
-        <table>
-          <thead>
-            <tr><th scope="col">Issuer</th><th scope="col">Certificates</th><th scope="col">Comment</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>DigiCert</td><td>1,591</td><td>dominant</td></tr>
-            <tr><td>Let's Encrypt / ZeroSSL</td><td>602</td><td>self-managed footprint</td></tr>
-            <tr><td>GlobalSign</td><td>478</td><td></td></tr>
-            <tr><td>Sectigo</td><td>392</td><td></td></tr>
-            <tr><td>eMudhra (Indian CA)</td><td>179</td><td>domestic issuance growing</td></tr>
-          </tbody>
-        </table>
-      </div>
-
       <h2>Related: the IDRBT registry investigation</h2>
       <p>
-        A companion audit of the <strong>IDRBT Domain Registration Portal</strong> — the exclusive registry for <span class="mono">.bank.in</span> —        found <strong>33+ unauthenticated API endpoints</strong> exposing a user database of <strong>5,576 records</strong> with bcrypt hashes,        phantom test domains on NIXI, missing DMARC enforcement across 40% of the namespace, data-residency violations, and a vendor appointed        without a visible tender. Reported to CERT-In; <strong>CERT-In confirmed the vulnerability fixed on 26 June 2026</strong>.
+        A companion audit of the <strong>IDRBT Domain Registration Portal</strong> — the exclusive registry for <span class="mono">.bank.in</span> —        found <strong>33+ unauthenticated API endpoints</strong> exposing a user database of <strong>5,576 records</strong> with bcrypt hashes,        phantom test domains on NIXI, missing DMARC enforcement across 40% of the namespace (as measured in the June 2026 analysis; <a href="https://bankregistry.cashlessconsumer.in/#email">live registry DMARC check</a>), data-residency violations, and a vendor appointed        without a visible tender. Reported to CERT-In; <strong>CERT-In confirmed the vulnerability fixed on 25 June 2026</strong>.
       </p>
       <p>
         <a class="cta primary" href="https://bankin-report.cashlessconsumer.in" target="_blank" rel="noopener">Full IDRBT report ↗</a>
@@ -206,12 +190,12 @@
 
       <h2>Data & reproductions</h2>
       <ul>
-        <li>Searchable live UI: <span class="mono">ccagentorg.github.io/bank-domains-ui</span></li>
-        <li>Open dataset (CSV / JSONL / Parquet / SQLite): <span class="mono">CCAgentOrg/bank-in-domains</span> — updated daily</li>
-        <li>IDRBT open data: <span class="mono">zo.pub/cashlessconsumer/idrbt-open-data</span></li>
+        <li>Searchable live registry: <a href="https://bankregistry.cashlessconsumer.in/">bankregistry.cashlessconsumer.in</a></li>
+        <li>Open dataset (CSV / JSONL / Parquet / SQLite): <a href="https://github.com/CCAgentOrg/bank-in-domains">CCAgentOrg/bank-in-domains</a> — updated daily</li>
+        <li>IDRBT open data: <a href="https://zo.pub/cashlessconsumer/idrbt-open-data">zo.pub/cashlessconsumer/idrbt-open-data</a></li>
       </ul>
       <p class="muted">
-        Sources: Wayback Machine CDX, HackerTarget certificate-transparency, live DNS + HTTPS probes. Full methodology is open and        reproducible from the data repos.      </p>
+        Sources: Wayback Machine CDX, urlscan.io, HackerTarget hostsearch, crt.sh certificate-transparency logs, subfinder, live DNS + HTTPS probes. Full methodology is open and        reproducible from the data repos.      </p>
     </div>
   </section>
 </main>
