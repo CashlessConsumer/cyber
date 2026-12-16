@@ -19,6 +19,10 @@ ledger + cbi-sfms + emudhra-ca — other parties' claims we checked; eMudhra mov
 handshakes, with the campaign/letter as work products on top). New pages must
 declare which side they belong on.
 
+The **Our work** section is grouped: **Products** (live registries, monitors and archives
+we run — .bank.in Birth & Death Registry, Indian Bank Uptime Watch, India PKI Watch),
+**Audits & disclosures**, and **Investigations & reports**.
+
 ## Bounded contexts (the pillars)
 
 | Context | Responsibility | Where the depth lives |

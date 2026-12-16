@@ -3,13 +3,21 @@
 > Companion to [llms.txt](https://cyber.cashlessconsumer.in/llms.txt). One block per public page:
 > what it establishes, the numbers behind it, and what the page explicitly does not claim.
 > Publisher: CashlessConsumer (independent consumer collective, India). Method:
-> https://cyber.cashlessconsumer.in/pages/about.html · Last site review: 2026-12-04.
+> https://cyber.cashlessconsumer.in/pages/about.html · Last site review: 2026-12-16.
 
 ## Home — https://cyber.cashlessconsumer.in/
 
-Index of the desk. Two tracks: original research (namespace audits, disclosures, reverse engineering)
-and verification of others' breach, leak and intrusion claims. Every page names the evidence rung it
-used and marks each claim confirmed, inferred or not tested.
+Index of the desk. Three tracks: products (live registries, monitors and archives), original work
+(namespace audits, disclosures, reverse engineering, investigations) and verification of others'
+breach, leak and intrusion claims. Below "Our work", the products sit in their own group, followed by
+audits & disclosures and investigations & reports. Every page names the evidence rung it used and
+marks each claim confirmed, inferred or not tested.
+
+## Products — live services
+
+- **[.bank.in Birth & Death Registry](https://bankregistry.cashlessconsumer.in/)** — census of India's `.bank.in` namespace: 1,609 apex banks and 18,090 hosts with WHOIS birth dates, daily death rechecks, DNSSEC/HTTPS gaps and IFSC identity; rebuilt daily.
+- **[Indian Bank Uptime Watch](https://uptime.cashlessconsumer.in/)** — 46 net-banking login pages and bank websites across 38 banks, checked every 5 minutes from Singapore; green requires HTTP 200, expected page body and certificate expiry beyond 14 days; overseas-vantage exclusions are named.
+- **[India PKI Watch](https://cashlessconsumer.github.io/india-pki-watch/)** — tamper-evident archive of India's root and signing certificates, hashed, snapshotted and re-checked weekly.
 
 ## Method & Ethics — https://cyber.cashlessconsumer.in/pages/about.html
 

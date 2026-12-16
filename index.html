@@ -111,76 +111,118 @@
 
   <section class="block">
     <div class="inner">
-      <h2 class="kicker"><span aria-hidden="true">🛠️</span> Our work — original research: audits, disclosures, reverse-engineering</h2>
-      <div class="grid3">
+      <h2 class="kicker"><span aria-hidden="true">🛠️</span> Our work — products, audits, disclosures and investigations</h2>
 
-        <a class="card" id="card-1" href="pages/bank-in-report.html" aria-labelledby="card-1-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">📡</span><span class="tag">namespace recon</span></div>
-          <h3 id="card-1-title">.bank.in security audit</h3>
-          <p>The Indian financial namespace, mapped: 4,199 subdomains probed daily for resolution, HTTPS and exposure — plus the IDRBT registry investigation.</p>
-          <div class="card-meta">
-            <span class="pill">4,199 probed</span>
-            <span class="pill">daily</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+      <div class="work-group">
+        <h3 class="group-title">Products <span class="group-sub">live registries, monitors and archives we build and run</span></h3>
+        <div class="grid3">
 
+          <a class="card" id="card-registry" href="https://bankregistry.cashlessconsumer.in/" target="_blank" rel="noopener" aria-labelledby="card-registry-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">🗂️</span><span class="tag tag-green">live registry</span></div>
+            <h3 id="card-registry-title">.bank.in Birth &amp; Death Registry</h3>
+            <p>A living census of India's bank namespace: 1,609 apex banks and 18,090 hosts with WHOIS birth dates, daily death rechecks, DNSSEC and HTTPS gaps, and IFSC identity — rebuilt every day from the same probe ledger as our audit.</p>
+            <div class="card-meta">
+              <span class="pill">1,609 banks · 18,090 hosts</span>
+              <span class="pill">rebuilt daily</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
 
-        <a class="card" id="card-2" href="pages/cert-in-dotenv.html" aria-labelledby="card-2-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">📄</span><span class="tag tag-amber">responsible disclosure</span></div>
-          <h3 id="card-2-title">CERT-In · .env exposures</h3>
-          <p>Production .env files served in plain sight on licensed banks' domains — reported to CERT-In and RBI, tracked to remediation.</p>
-          <div class="card-meta">
-            <span class="pill">1,393 hosts scanned</span>
-            <span class="pill">2 .env leaks</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="card" id="card-3" href="pages/sharepoint-structural-gaps.html" aria-labelledby="card-3-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">🏛️</span><span class="tag">architecture analysis</span></div>
-          <h3 id="card-3-title">SharePoint, structurally quiet</h3>
-          <p>On-prem SharePoint's exfiltration gap is a design property, not a CVE: no MFA by default, read&nbsp;=&nbsp;download, estate-wide grants, silence in the logs. Pattern-level — no incident referenced.</p>
-          <div class="card-meta">
-            <span class="pill">pattern-level</span>
-            <span class="pill">hardening checklist</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+          <a class="card" id="card-uptime" href="https://uptime.cashlessconsumer.in/" target="_blank" rel="noopener" aria-labelledby="card-uptime-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">⏱️</span><span class="tag tag-green">live monitor</span></div>
+            <h3 id="card-uptime-title">Indian Bank Uptime Watch</h3>
+            <p>46 net-banking login pages and bank websites across 38 banks, checked every five minutes from a consumer's browser view: HTTP status, expected page body and certificate expiry, with the overseas-vantage exclusions named.</p>
+            <div class="card-meta">
+              <span class="pill">46 endpoints · 38 banks</span>
+              <span class="pill">every 5 minutes</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
 
-        <a class="card" id="card-4" href="pages/npci-cl.html" aria-labelledby="card-4-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">🧩</span><span class="tag tag-amber">payments infrastructure</span></div>
-          <h3 id="card-4-title">The invisible UPI library</h3>
-          <p>17 UPI app versions from 2016&ndash;2026 dissected to trace NPCI's mandatory Common Library &mdash; the PIN pad inside GPay, PhonePe and BHIM. Every signer certificate in the corpus was already expired when shipped. Full evidence kit on GitHub for independent verification.</p>
-          <div class="card-meta">
-            <span class="pill">17 APKs, 10 years</span>
-            <span class="pill">3/3 certs expired at ship</span>
-            <span class="pill">verification kit on GitHub</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+          <a class="card" id="card-pki" href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener" aria-labelledby="card-pki-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">🔐</span><span class="tag tag-green">live archive</span></div>
+            <h3 id="card-pki-title">India PKI Watch</h3>
+            <p>A tamper-evident public archive of India's root certificates: CCA India 2022 as served by cca.gov.in, eMudhra's full published corpus, and signing certs inside government apps — hashed, snapshotted and re-checked weekly, so a silent re-issue of a trust anchor cannot go unnoticed.</p>
+            <div class="card-meta">
+              <span class="pill">116+ certs fingerprint-verified</span>
+              <span class="pill">weekly re-check</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
 
-        <a class="card" id="card-5" href="pages/fastag-bypass.html" aria-labelledby="card-5-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">🛣️</span><span class="tag tag-amber">DPI systems investigation</span></div>
-          <h3 id="card-5-title">The FASTag bypass</h3>
-          <p>~100 highway plazas ran shadow software that printed NHAI-identical receipts while pocketing cash from non-FASTag vehicles — while the national system saw almost none of it. A one-man software shop gave contractors an unofficial lane around NHAI's toll system: the definitive DPI-fraud case study.</p>
-          <div class="card-meta">
-            <span class="pill">1,129 plazas parsed</span>
-            <span class="pill">PMLA case 2026</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-        </a>
-        <a class="card" id="card-7" href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener" aria-labelledby="card-7-title">
-          <div class="card-head"><span class="emoji" aria-hidden="true">🔐</span><span class="tag">trust-anchor archive</span></div>
-          <h3 id="card-7-title">India PKI Watch</h3>
-          <p>A tamper-evident public archive of India's root certificates: CCA India 2022 as served by cca.gov.in, eMudhra's full published corpus, and signing certs inside government apps — hashed, snapshotted and re-checked weekly, so a silent re-issue of a trust anchor cannot go unnoticed.</p>
-          <div class="card-meta">
-            <span class="pill">116+ certs fingerprint-verified</span>
-            <span class="pill">weekly re-check</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </div>
-        </a>
-
+        </div>
       </div>
+
+      <div class="work-group">
+        <h3 class="group-title">Audits &amp; disclosures <span class="group-sub">namespace mapping and responsible disclosures</span></h3>
+        <div class="grid3">
+
+          <a class="card" id="card-1" href="pages/bank-in-report.html" aria-labelledby="card-1-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">📡</span><span class="tag">namespace recon</span></div>
+            <h3 id="card-1-title">.bank.in security audit</h3>
+            <p>The Indian financial namespace, mapped: 4,199 subdomains probed daily for resolution, HTTPS and exposure — plus the IDRBT registry investigation.</p>
+            <div class="card-meta">
+              <span class="pill">4,199 probed</span>
+              <span class="pill">daily</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="card" id="card-2" href="pages/cert-in-dotenv.html" aria-labelledby="card-2-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">📄</span><span class="tag tag-amber">responsible disclosure</span></div>
+            <h3 id="card-2-title">CERT-In · .env exposures</h3>
+            <p>Production .env files served in plain sight on licensed banks' domains — reported to CERT-In and RBI, tracked to remediation.</p>
+            <div class="card-meta">
+              <span class="pill">1,393 hosts scanned</span>
+              <span class="pill">2 .env leaks</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="work-group">
+        <h3 class="group-title">Investigations &amp; reports <span class="group-sub">reverse-engineering, architecture analysis and case reporting</span></h3>
+        <div class="grid3">
+
+          <a class="card" id="card-4" href="pages/npci-cl.html" aria-labelledby="card-4-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">🧩</span><span class="tag tag-amber">payments infrastructure</span></div>
+            <h3 id="card-4-title">The invisible UPI library</h3>
+            <p>17 UPI app versions from 2016&ndash;2026 dissected to trace NPCI's mandatory Common Library &mdash; the PIN pad inside GPay, PhonePe and BHIM. Every signer certificate in the corpus was already expired when shipped. Full evidence kit on GitHub for independent verification.</p>
+            <div class="card-meta">
+              <span class="pill">17 APKs, 10 years</span>
+              <span class="pill">3/3 certs expired at ship</span>
+              <span class="pill">verification kit on GitHub</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a class="card" id="card-5" href="pages/fastag-bypass.html" aria-labelledby="card-5-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">🛣️</span><span class="tag tag-amber">DPI systems investigation</span></div>
+            <h3 id="card-5-title">The FASTag bypass</h3>
+            <p>~100 highway plazas ran shadow software that printed NHAI-identical receipts while pocketing cash from non-FASTag vehicles — while the national system saw almost none of it. A one-man software shop gave contractors an unofficial lane around NHAI's toll system: the definitive DPI-fraud case study.</p>
+            <div class="card-meta">
+              <span class="pill">1,129 plazas parsed</span>
+              <span class="pill">PMLA case 2026</span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" id="card-3" href="pages/sharepoint-structural-gaps.html" aria-labelledby="card-3-title">
+            <div class="card-head"><span class="emoji" aria-hidden="true">🏛️</span><span class="tag">architecture analysis</span></div>
+            <h3 id="card-3-title">SharePoint, structurally quiet</h3>
+            <p>On-prem SharePoint's exfiltration gap is a design property, not a CVE: no MFA by default, read&nbsp;=&nbsp;download, estate-wide grants, silence in the logs. Pattern-level — no incident referenced.</p>
+            <div class="card-meta">
+              <span class="pill">pattern-level</span>
+              <span class="pill">hardening checklist</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -271,9 +313,9 @@
           </div>
         </a>
 
-        <a class="card" id="card-7" href="pages/breaches.html" aria-labelledby="card-7-title">
+        <a class="card" id="card-breaches" href="pages/breaches.html" aria-labelledby="card-breaches-title">
           <div class="card-head"><span class="emoji" aria-hidden="true">🕵️</span><span class="tag tag-red">breach verification</span></div>
-          <h3 id="card-7-title">Ransomware &amp; leak-claim verification</h3>
+          <h3 id="card-breaches-title">Ransomware &amp; leak-claim verification</h3>
           <p>Leak-site and breach claims, independently checked at metadata level. Bank of Baroda (Triple X, 1.07 TB, verified), Dodo Payments (DireWolf, L2), the SBI "375k records" listing (fabrication/recycle prior — then a confirmed bank-side loss), Rajasthan Police (ScarlettGroup).</p>
           <div class="card-meta">
             <span class="pill">11 incidents on the bench</span>
@@ -358,7 +400,7 @@
       <a href="https://x.com/logic" target="_blank" rel="noopener">@logic</a>
       <a href="pages/about.html">Method & Ethics</a>
     </div>
-    <span class="f-note">All probes read-only · No PII published · Human-supervised agentic work · Reviewed 2026-12-08</span>
+    <span class="f-note">All probes read-only · No PII published · Human-supervised agentic work · Reviewed 2026-12-16</span>
   </div>
 </footer>
 
@@ -394,6 +436,18 @@
         "Breach-claim verification"
       ],
       "hasPart": [
+        {
+          "@type": "WebApplication",
+          "name": ".bank.in Birth & Death Registry",
+          "url": "https://bankregistry.cashlessconsumer.in/",
+          "applicationCategory": "Research tool"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Indian Bank Uptime Watch",
+          "url": "https://uptime.cashlessconsumer.in/",
+          "applicationCategory": "Monitoring tool"
+        },
         {
           "@type": "Article",
           "name": "The .bank.in security audit",
