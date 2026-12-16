@@ -23,6 +23,8 @@ The **Our work** section is grouped: **Products** (live registries, monitors and
 we run — .bank.in Birth & Death Registry, Indian Bank Uptime Watch, India PKI Watch),
 **Audits & disclosures**, and **Investigations & reports**.
 
+The top-bar **Our work** dropdown mirrors that taxonomy in three columns; **Our verifications** opens as an index + two-column claim list. All pages share the dossier design system in `css/style.css` — Instrument Serif display, IBM Plex Sans body, IBM Plex Mono record lines, numbered section kickers and work-group counters.
+
 ## Bounded contexts (the pillars)
 
 | Context | Responsibility | Where the depth lives |

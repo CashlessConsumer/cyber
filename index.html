@@ -8,6 +8,12 @@
 <meta name="description" content="Independent security research on India's financial infrastructure: .bank.in namespace audits, breach verification, and the FASTag toll-plaza investigations.">
 <meta name="theme-color" content="#0a0e0a">
 <link rel="canonical" href="https://cyber.cashlessconsumer.in/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -30,34 +36,52 @@
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true">◆</span> cyber<span class="tld">.cashlessconsumer.in</span></a>
-        <nav class="links" id="primary-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
+    <span class="folio" aria-hidden="true">Evidence desk · independent security research</span>
+    <nav class="links" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
       <div class="menu">
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-work">Our work <span class="caret" aria-hidden="true">▾</span></button>
         <div class="submenu" id="menu-work">
-          <a href="pages/bank-in-report.html">.bank.in Audit</a>
-          <a href="pages/fastag-bypass.html">Shadow Toll</a>
-          <a href="pages/toll-shadow-apps.html">Shadow Toll · report</a>
-          <a href="pages/npci-cl.html">UPI Common Library</a>
-          <a href="pages/sharepoint-structural-gaps.html">SharePoint</a>
-          <a href="pages/cert-in-dotenv.html">CERT-In · .env</a>
-          <a href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener">India PKI Watch</a>
+          <div class="subgroup">
+            <p class="subhead">Products</p>
+            <a href="https://bankregistry.cashlessconsumer.in/" target="_blank" rel="noopener">.bank.in Birth &amp; Death Registry</a>
+            <a href="https://uptime.cashlessconsumer.in/" target="_blank" rel="noopener">Indian Bank Uptime Watch</a>
+            <a href="https://cashlessconsumer.github.io/india-pki-watch/" target="_blank" rel="noopener">India PKI Watch</a>
+          </div>
+          <div class="subgroup">
+            <p class="subhead">Audits &amp; disclosures</p>
+            <a href="pages/bank-in-report.html">.bank.in security audit</a>
+            <a href="pages/cert-in-dotenv.html">CERT-In · .env exposures</a>
+          </div>
+          <div class="subgroup">
+            <p class="subhead">Investigations &amp; reports</p>
+            <a href="pages/npci-cl.html">UPI Common Library</a>
+            <a href="pages/fastag-bypass.html">The FASTag bypass</a>
+            <a href="pages/toll-shadow-apps.html">Shadow Toll · full report</a>
+            <a href="pages/sharepoint-structural-gaps.html">SharePoint, structurally quiet</a>
+          </div>
         </div>
       </div>
       <div class="menu">
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-verify">Our verifications <span class="caret" aria-hidden="true">▾</span></button>
         <div class="submenu" id="menu-verify">
-          <a href="pages/breaches.html">All verifications</a>
-          <a href="pages/sbi-evilmarkhors-deface.html">SBI · Evil Markhors</a>
-          <a href="pages/netc-shadowcloud.html">NETC · FASTag</a>
-          <a href="pages/tn-rdpr-sna.html">TN RDPR · SNA</a>
-          <a href="pages/cbi-sfms.html">CBI · SFMS</a>
-          <a href="pages/emudhra.html">eMudhra CA</a>
-          <a href="pages/poshan-abha-fraud.html">Poshan · ABHA</a>
-          <a href="pages/bob-breach.html">Bank of Baroda</a>
-          <a href="pages/dodo-breach.html">Dodo · DireWolf</a>
-          <a href="pages/kotak-medusalocker.html">Kotak · MeduzaLocker</a>
-          <a href="pages/pnb-truecaller-tanla.html">PNB · Truecaller</a>
+          <div class="subgroup subgroup-index">
+            <p class="subhead">Index</p>
+            <a href="pages/breaches.html">All verifications</a>
+          </div>
+          <div class="subgroup subgroup-2col">
+            <p class="subhead">Claims checked</p>
+            <a href="pages/sbi-evilmarkhors-deface.html">SBI · Evil Markhors</a>
+            <a href="pages/netc-shadowcloud.html">NETC · FASTag</a>
+            <a href="pages/pnb-truecaller-tanla.html">PNB · Truecaller</a>
+            <a href="pages/tn-rdpr-sna.html">TN RDPR · SNA</a>
+            <a href="pages/cbi-sfms.html">CBI · SFMS</a>
+            <a href="pages/emudhra.html">eMudhra CA</a>
+            <a href="pages/poshan-abha-fraud.html">Poshan · ABHA</a>
+            <a href="pages/bob-breach.html">Bank of Baroda</a>
+            <a href="pages/dodo-breach.html">Dodo · DireWolf</a>
+            <a href="pages/kotak-medusalocker.html">Kotak · MeduzaLocker</a>
+          </div>
         </div>
       </div>
       <a href="pages/incidents.html">Incidents</a>
@@ -91,7 +115,7 @@
 <main id="main">
   <section class="hero">
     <div class="inner">
-      <span class="kicker">🔐 Independent security research · India</span>
+      <span class="kicker"><span class="status-dot live" aria-hidden="true"></span>Independent security research · India</span>
       <h1>The cyber work behind <span>CashlessConsumer</span></h1>
       <p class="lede">
         Open investigations into India's financial infrastructure: the leaks, exposures and registry blind-spots that
@@ -106,13 +130,20 @@
         <li>No PII published</li>
         <li>Human-supervised agentic work</li>
       </ul>
+      <ul class="docket" aria-label="Desk index">
+        <li><span class="d-no">03</span><span class="d-lb">products<br>live</span></li>
+        <li><span class="d-no">02</span><span class="d-lb">audits &amp;<br>disclosures</span></li>
+        <li><span class="d-no">03</span><span class="d-lb">investigations<br>&amp; reports</span></li>
+        <li><span class="d-no">11</span><span class="d-lb">verification<br>files</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="block">
     <div class="inner">
-      <h2 class="kicker"><span aria-hidden="true">🛠️</span> Our work — products, audits, disclosures and investigations</h2>
+      <h2 class="kicker"><span class="sec-no">01</span> Our work <span class="kicker-sub">products · audits &amp; disclosures · investigations &amp; reports</span></h2>
 
+      <div class="work-index">
       <div class="work-group">
         <h3 class="group-title">Products <span class="group-sub">live registries, monitors and archives we build and run</span></h3>
         <div class="grid3">
@@ -222,13 +253,14 @@
 
         </div>
       </div>
+      </div>
 
     </div>
   </section>
 
   <section class="block">
     <div class="inner">
-      <h2 class="kicker"><span aria-hidden="true">🛡️</span> Our verifications — other people's claims, checked against evidence</h2>
+      <h2 class="kicker"><span class="sec-no">02</span> Our verifications <span class="kicker-sub">other people's claims, checked against evidence</span></h2>
       <div class="grid3">
 
         <a class="card" id="card-tnrdpr" href="pages/tn-rdpr-sna.html" aria-labelledby="card-tnrdpr-title">
@@ -357,7 +389,7 @@
 
   <section class="block" id="faq">
     <div class="inner">
-      <p class="kicker">About this site</p>
+      <p class="kicker"><span class="sec-no">03</span> About this site <span class="kicker-sub">method, scope and reuse</span></p>
       <h2>Four questions people actually ask</h2>
       <details class="faq" open>
         <summary>Who runs this site?</summary>
