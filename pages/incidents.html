@@ -40,7 +40,8 @@
     {"@type":"ListItem","position":12,"name":"NPCI UPI Common Library ships expired signer certs; SSCL consolidated circular","url":"https://cyber.cashlessconsumer.in/pages/npci-cl.html"},
     {"@type":"ListItem","position":13,"name":"Dodo Payments breach claim (DireWolf)","url":"https://cyber.cashlessconsumer.in/pages/dodo-breach.html"},
     {"@type":"ListItem","position":14,"name":".bank.in banks serving secrets via exposed .env files; CERT-In/RBI tracked remediation","url":"https://cyber.cashlessconsumer.in/pages/cert-in-dotenv.html"},
-    {"@type":"ListItem","position":15,"name":"Bank of Baroda Triple X ransomware dump, verified at 1.07 TB","url":"https://cyber.cashlessconsumer.in/pages/bob-breach.html"}
+    {"@type":"ListItem","position":15,"name":"Bank of Baroda Triple X ransomware dump, verified at 1.07 TB","url":"https://cyber.cashlessconsumer.in/pages/bob-breach.html"},
+    {"@type":"ListItem","position":16,"name":"GSTN listed on MeduzaLocker leak site: DEMO stub, no data, breach not established","url":"https://cyber.cashlessconsumer.in/pages/gstn-medusalocker.html"}
   ]
 }
 </script>
@@ -97,6 +98,7 @@
             <a href="../pages/bob-breach.html">Bank of Baroda</a>
             <a href="../pages/dodo-breach.html">Dodo · DireWolf</a>
             <a href="../pages/kotak-medusalocker.html">Kotak · MeduzaLocker</a>
+            <a href="../pages/gstn-medusalocker.html">GSTN · MeduzaLocker</a>
           </div>
         </div>
       </div>
@@ -156,7 +158,7 @@
         </div>
       </div>
 
-      <p class="filter-note" id="filter-note">Showing all 15 incidents.</p>
+      <p class="filter-note" id="filter-note">Showing all 17 incidents.</p>
 
       <div class="ledger-wrap" tabindex="0" aria-label="Incident table, scrolls horizontally">
         <table class="ledger">
@@ -178,6 +180,13 @@
               <td data-label="What happened">Evil Markhors claimed it also defaced the rural bank&rsquo;s kiosk subdomain; researcher Kingsly J reported the site down on 9 Dec. We confirmed the host fails TCP 443/80 from both an Indian vantage and outside, while the bank&rsquo;s main site serves normally &mdash; but no archive capture of any defacement exists anywhere, so the claim itself is unverified.</td>
               <td data-label="Tags"><span class="tag">defacement</span><span class="tag">hacktivist</span><span class="tag t-claim">claim unverified</span></td>
               <td data-label="Links"><a href="https://x.com/kingslyj/status/2130653554419577291">@kingslyj report</a> &middot; <a href="sbi-evilmarkhors-deface.html"><b>our verification</b></a></td>
+            </tr>
+            <tr id="gstn-medusalocker-2026-12-17" class="recent" data-tags="leak-claim">
+              <td data-label="Date">17 Dec 2026</td>
+              <td data-label="Entity"><b>GSTN (Goods and Services Tax Network)</b></td>
+              <td data-label="What happened">MeduzaLocker-family leak portal (tracked as medusalocker by ransomware.live, bavacai by RansomLook) posted &ldquo;Goods And Services Network Gstn&rdquo; with one line, &ldquo;Data is being prepared for publication.&rdquo; No sample, size, domain or deadline. Onion read on 18 Dec: card in the portal&rsquo;s DEMO stub batch ($10,000 placeholder), per-company page 404, 127 of 150 cards are stubs. No GSTN, PIB, CERT-In or MoF statement; no media coverage. Hourly watch running.</td>
+              <td data-label="Tags"><span class="tag">leak-claim</span><span class="tag">ransomware</span><span class="tag t-claim">claim L1</span></td>
+              <td data-label="Links"><a href="https://www.ransomware.live/id/R29vZHMgQW5kIFNlcnZpY2VzIE5ldHdvcmsgR3N0bkBtZWR1c2Fsb2NrZXI=">ransomware.live</a> &middot; <a href="https://x.com/DailyDarkWeb/status/2133650235025191400">@DailyDarkWeb</a> &middot; <a href="gstn-medusalocker.html"><b>our verification</b></a></td>
             </tr>
             <tr id="kotakmedusa-2026-12-06" class="recent" data-tags="leak-claim">
               <td data-label="Date">6 Dec 2026</td>
