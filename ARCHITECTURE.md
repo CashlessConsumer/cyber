@@ -80,6 +80,14 @@ source CSV feeds each figure, so re-runs and corrections stay deterministic.
   and deploys. Custom domain via `CNAME` (`cyber.cashlessconsumer.in`).
 - DNS: the domain's `cashlessconsumer.in` manager keeps a `cyber` CNAME →
   `cashlessconsumer.github.io` record (same mechanism as `bobbreach`).
+- Analytics (pilot, 2026-12-18): self-hosted GoatCounter in Docker on ocitwo
+  (Mumbai), exposed via Tailscale Funnel at https://ocitwo.hen-economy.ts.net
+  (no public OCI ports). Cookieless, aggregate-only: collects page views, referrer,
+  country and in-memory sessions (8h dedupe); individual pageviews, User-Agent,
+  screen size, region and language are disabled; IP/UA are not stored. Login is
+  code@srik.me. Custom domain stats.cashlessconsumer.in is not used (Funnel
+  serves only the tailnet name; adding a proxy would insert another intermediary).
+
 
 ## Repository layout
 
