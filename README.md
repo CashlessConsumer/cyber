@@ -12,6 +12,8 @@ open letter and public-audit campaign are work products on top.
 
 **Site:** [cyber.cashlessconsumer.in](https://cyber.cashlessconsumer.in)
 
+**Sister site:** [breachverify.cashlessconsumer.in](https://breachverify.cashlessconsumer.in) — India-entity breach-claim verification exercises (e.g. GSTN × MeduzaLocker), repo `CashlessConsumer/breachverify`, owned by the CyberOpsec desk.
+
 ## What's here
 
 | Page | Topic |
